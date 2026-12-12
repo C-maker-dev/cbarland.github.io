@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aegis Cyber Intelligence - Security Documentation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#0b1326",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-secondary": "#003824",
+                        "tertiary": "#ffbcbf",
+                        "on-tertiary-fixed": "#40000d",
+                        "primary": "#8ed5ff",
+                        "primary-container": "#38bdf8",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "surface-container-lowest": "#060e20",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container": "#171f33",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "outline": "#87929a",
+                        "secondary-container": "#00a572",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004c69",
+                        "background": "#0b1326",
+                        "surface-container-highest": "#2d3449",
+                        "primary-fixed": "#c4e7ff",
+                        "on-primary-container": "#004965",
+                        "secondary": "#4edea3",
+                        "tertiary-fixed": "#ffdadb",
+                        "surface-variant": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#222a3d",
+                        "on-surface-variant": "#bdc8d1",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-background": "#dae2fd",
+                        "tertiary-container": "#ff929a",
+                        "on-tertiary": "#67001b",
+                        "on-primary": "#00354a",
+                        "on-primary-fixed": "#001e2c",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary-container": "#8c0028",
+                        "on-secondary-container": "#00311f",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-low": "#131b2e",
+                        "surface-bright": "#31394d",
+                        "inverse-surface": "#dae2fd",
+                        "surface-tint": "#7bd0ff",
+                        "inverse-primary": "#00668a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "container-margin": "24px",
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+        }
+
+        .glass-panel {
+            background-color: rgba(23, 31, 51, 0.7);
+            /* surface-container with opacity */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.outline-variant');
+        }
+
+        .glass-panel-active {
+            box-shadow: inset 0 0 0 1px rgba(142, 213, 255, 0.2);
+            /* primary inner glow */
+        }
+
+        .glow-primary {
+            box-shadow: 0 0 15px rgba(142, 213, 255, 0.3);
+        }
+
+        .glow-critical {
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.3);
+        }
+
+        /* Custom scrollbar for technical feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-lowest');
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant');
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen flex antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+    <!-- TopAppBar (Mobile Only - visually hidden on desktop but present in DOM structure) -->
+    <header
+        class="md:hidden sticky top-0 w-full flex justify-between items-center px-lg h-16 z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant">
+        <div class="font-headline-md text-headline-md font-bold tracking-tighter text-primary dark:text-primary">Aegis
+            Cyber Intelligence</div>
+        <div class="flex gap-md">
+            <span
+                class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95"
+                data-icon="notifications">notifications</span>
+            <span
+                class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95"
+                data-icon="settings">settings</span>
+            <span
+                class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95"
+                data-icon="account_circle">account_circle</span>
+        </div>
+    </header>
+    <!-- SideNavBar (Desktop) -->
+    <nav
+        class="hidden md:flex flex-col gap-xs pt-xl h-full docked fixed left-0 top-0 h-full w-[280px] bg-surface-container dark:bg-surface-container border-r border-outline-variant z-40 pb-xl">
+        <div class="px-md mb-xl flex flex-col gap-sm">
+            <a href="../../CyberMind_APP.html" class="flex items-center gap-sm hover:opacity-85">
+                <div
+                    class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+                    <img alt="System Operator Profile" class="object-cover w-full h-full"
+                        data-alt="A highly detailed portrait of a system operator in a futuristic command center. Cool blue lighting reflects off their face, emphasizing a high-tech, cybernetic aesthetic. The background is a blurred server room with blinking lights. Focus is on professionalism and technical expertise."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkhDyZT3Rv8A7ZBocvl-Ri62G5ny6jlcZkYseLjlH3p6VaEa6PJyvNdoUclAeOkFSyx19DfVtUYlXY06V36r7LWk3JNQ1QCmkqZrJaTSb0zt5o43ZrAnpKOBEuvWrniwePVQp5Cm37OH4cfFcJ8_N2cgvFI-OqXYu5NqHUSlm_WAS97HyF2wmeDfRqjLVkTpI60D3VtflIabB8FAi0fWbnC9_KzEHMZHXAD69FuNVabrel-zi10jCjJ3Wx0mjnKLcvSVWF0POt4mw" />
+                </div>
+                <div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Aegis AI
+                        Core</h2>
+                    <p class="font-label-caps text-label-caps text-secondary">Protocol Level 4 Active</p>
+                </div>
+            </a>
+            <button
+                class="mt-xs w-full bg-primary hover:bg-primary-fixed-dim text-on-primary font-body-md text-body-md py-xs rounded flex items-center justify-center gap-xs transition-colors glow-primary">
+                <span class="material-symbols-outlined text-sm" data-icon="add">add</span> Deploy New Scanner
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-xs flex flex-col gap-xs">
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="../../CyberMind_APP.html">
+                <span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+                Intelligence Chat
+            </a>
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="../Assets/Assets.html">
+                <span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+                Security Assets
+            </a>
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="../Health_System/System_Health.html">
+                <span class="material-symbols-outlined" data-icon="health_and_safety">health_and_safety</span>
+                System Health
+            </a>
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="../Threats_Map/Map.html">
+                <span class="material-symbols-outlined" data-icon="public">public</span>
+                Threat Maps
+            </a>
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="../Incidents_history/Incidents_history.html">
+                <span class="material-symbols-outlined" data-icon="history">history</span>
+                Incident History
+            </a>
+            <a class="flex items-center gap-sm font-body-md text-body-md text-secondary font-semibold border-l-2 border-secondary bg-secondary/10 px-md py-xs rounded-r"
+                href="Documentation.html">
+                <span class="material-symbols-outlined" data-icon="description">description</span>
+                Documentation
+            </a>
+        </div>
+        <div class="mt-auto px-xs flex flex-col gap-xs pt-md border-t border-outline-variant">
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                Security Logs
+            </a>
+            <a class="flex items-center gap-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-150 px-md py-xs rounded"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="api">api</span>
+                API Settings
+            </a>
+        </div>
+    </nav>
+    <!-- Main Canvas -->
+    <main class="flex-1 md:ml-[280px] h-screen overflow-y-auto bg-surface relative">
+        <!-- Ambient Background Glow -->
+        <div
+            class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary-container/5 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div class="p-container-margin max-w-[1600px] mx-auto flex flex-col gap-lg pb-xl">
+            <!-- Portal Header & Search -->
+            <header
+                class="flex flex-col md:flex-row md:items-end justify-between gap-md border-b border-outline-variant pb-md">
+                <div>
+                    <h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Security Documentation</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">Global reference library for protocols,
+                        standards, and system architecture.</p>
+                </div>
+                <div class="relative w-full md:w-[400px]">
+                    <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline"
+                        data-icon="search">search</span>
+                    <input
+                        class="w-full bg-[#0A0F1C] border border-outline-variant rounded py-sm pl-[40px] pr-sm text-on-surface font-data-mono text-data-mono focus:border-primary focus:ring-0 focus:outline-none focus:shadow-[0_0_0_2px_rgba(142,213,255,0.2)] transition-all"
+                        placeholder="Search protocols, manuals, concepts..." type="text" />
+                    <div class="absolute right-xs top-1/2 -translate-y-1/2 flex items-center gap-base">
+                        <kbd
+                            class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-data-mono text-outline border border-outline-variant rounded bg-surface-container">CTRL</kbd>
+                        <kbd
+                            class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-data-mono text-outline border border-outline-variant rounded bg-surface-container">K</kbd>
+                    </div>
+                </div>
+            </header>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter">
+                <!-- Main Content Column (3/4 width on desktop) -->
+                <div class="lg:col-span-3 flex flex-col gap-lg">
+                    <!-- Resource Categories Grid -->
+                    <section>
+                        <h2 class="font-label-caps text-label-caps text-outline mb-sm tracking-widest">Resource
+                            Taxonomies</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                            <!-- Card 1 -->
+                            <div
+                                class="glass-panel p-md rounded hover:glass-panel-active cursor-pointer transition-all group relative overflow-hidden">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full translate-x-16 -translate-y-16 group-hover:bg-primary/20 transition-colors">
+                                </div>
+                                <div class="flex items-start gap-md relative z-10">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined text-[28px]" data-icon="rule">rule</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="font-headline-sm text-headline-sm text-on-surface mb-base group-hover:text-primary transition-colors">
+                                            Protocols &amp; SOPs</h3>
+                                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-sm">
+                                            Standard Operating Procedures for incident response, triage, and daily
+                                            operations.</p>
+                                        <div
+                                            class="flex items-center gap-xs font-data-mono text-data-mono text-outline">
+                                            <span class="material-symbols-outlined text-[14px]"
+                                                data-icon="folder">folder</span> 142 Documents
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div
+                                class="glass-panel p-md rounded hover:glass-panel-active cursor-pointer transition-all group relative overflow-hidden">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full translate-x-16 -translate-y-16 group-hover:bg-secondary/20 transition-colors">
+                                </div>
+                                <div class="flex items-start gap-md relative z-10">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary">
+                                        <span class="material-symbols-outlined text-[28px]"
+                                            data-icon="verified_user">verified_user</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="font-headline-sm text-headline-sm text-on-surface mb-base group-hover:text-secondary transition-colors">
+                                            Compliance Standards</h3>
+                                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-sm">
+                                            ISO 27001, SOC2 Type II, and internal audit frameworks.</p>
+                                        <div
+                                            class="flex items-center gap-xs font-data-mono text-data-mono text-outline">
+                                            <span class="material-symbols-outlined text-[14px]"
+                                                data-icon="folder">folder</span> 38 Documents
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div
+                                class="glass-panel p-md rounded hover:glass-panel-active cursor-pointer transition-all group relative overflow-hidden">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-tertiary-fixed-dim/10 rounded-bl-full translate-x-16 -translate-y-16 group-hover:bg-tertiary-fixed-dim/20 transition-colors">
+                                </div>
+                                <div class="flex items-start gap-md relative z-10">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-tertiary-fixed-dim">
+                                        <span class="material-symbols-outlined text-[28px]"
+                                            data-icon="developer_board">developer_board</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="font-headline-sm text-headline-sm text-on-surface mb-base group-hover:text-tertiary-fixed-dim transition-colors">
+                                            System Manuals</h3>
+                                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-sm">
+                                            Hardware specifications, network topology, and core architecture.</p>
+                                        <div
+                                            class="flex items-center gap-xs font-data-mono text-data-mono text-outline">
+                                            <span class="material-symbols-outlined text-[14px]"
+                                                data-icon="folder">folder</span> 87 Documents
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 4 -->
+                            <div
+                                class="glass-panel p-md rounded hover:glass-panel-active cursor-pointer transition-all group relative overflow-hidden">
+                                <div
+                                    class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed/10 rounded-bl-full translate-x-16 -translate-y-16 group-hover:bg-primary-fixed/20 transition-colors">
+                                </div>
+                                <div class="flex items-start gap-md relative z-10">
+                                    <div
+                                        class="w-12 h-12 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-fixed">
+                                        <span class="material-symbols-outlined text-[28px]"
+                                            data-icon="model_training">model_training</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="font-headline-sm text-headline-sm text-on-surface mb-base group-hover:text-primary-fixed transition-colors">
+                                            AI Training Data</h3>
+                                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-sm">
+                                            Heuristics, model weights documentation, and dataset sanitization rules.</p>
+                                        <div
+                                            class="flex items-center gap-xs font-data-mono text-data-mono text-outline">
+                                            <span class="material-symbols-outlined text-[14px]"
+                                                data-icon="folder">folder</span> 56 Documents
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Document Browser -->
+                    <section class="glass-panel rounded overflow-hidden flex flex-col">
+                        <div
+                            class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container/50">
+                            <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-outline"
+                                    data-icon="view_list">view_list</span>
+                                Documentation Directory
+                            </h2>
+                            <div class="flex gap-xs">
+                                <button
+                                    class="p-xs rounded hover:bg-surface-variant text-outline hover:text-on-surface transition-colors"
+                                    title="Filter">
+                                    <span class="material-symbols-outlined text-[18px]"
+                                        data-icon="filter_list">filter_list</span>
+                                </button>
+                                <button
+                                    class="p-xs rounded hover:bg-surface-variant text-outline hover:text-on-surface transition-colors"
+                                    title="Sort">
+                                    <span class="material-symbols-outlined text-[18px]" data-icon="sort">sort</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Table Header -->
+                        <div
+                            class="grid grid-cols-12 gap-sm px-md py-sm border-b border-outline-variant bg-surface-container-lowest font-label-caps text-label-caps text-outline">
+                            <div class="col-span-6 md:col-span-5">Document Name</div>
+                            <div class="hidden md:block col-span-3">Category</div>
+                            <div class="col-span-3 md:col-span-2 text-right">Last Updated</div>
+                            <div class="col-span-3 md:col-span-2 text-right">Access Level</div>
+                        </div>
+                        <!-- List Items -->
+                        <div class="flex flex-col">
+                            <!-- Item 1 (Pinned) -->
+                            <div
+                                class="grid grid-cols-12 gap-sm px-md py-sm border-b border-outline-variant/50 hover:bg-surface-variant/30 transition-colors items-center group cursor-pointer bg-primary/5">
+                                <div class="col-span-6 md:col-span-5 flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-primary text-[18px]"
+                                        data-icon="push_pin" style="font-variation-settings: 'FILL' 1;">push_pin</span>
+                                    <div>
+                                        <span
+                                            class="font-body-md text-body-md text-on-surface font-medium group-hover:text-primary transition-colors">Incident
+                                            Response Protocol v4.2</span>
+                                        <div class="md:hidden font-data-mono text-[11px] text-outline mt-0.5">SOPs • Oct
+                                            24, 2023</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden md:block col-span-3 font-body-md text-body-md text-on-surface-variant">
+                                    Protocols &amp; SOPs</div>
+                                <div
+                                    class="col-span-3 md:col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant">
+                                    2023-10-24</div>
+                                <div class="col-span-3 md:col-span-2 flex justify-end">
+                                    <span
+                                        class="px-2 py-0.5 rounded text-[10px] font-label-caps border border-error text-error bg-error/10 flex items-center gap-1">
+                                        <div class="w-1.5 h-1.5 rounded-sm bg-error"></div> Restricted
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Item 2 -->
+                            <div
+                                class="grid grid-cols-12 gap-sm px-md py-sm border-b border-outline-variant/50 hover:bg-surface-variant/30 transition-colors items-center group cursor-pointer">
+                                <div class="col-span-6 md:col-span-5 flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-outline text-[18px]"
+                                        data-icon="description">description</span>
+                                    <div>
+                                        <span
+                                            class="font-body-md text-body-md text-on-surface font-medium group-hover:text-primary transition-colors">Q3
+                                            Compliance Audit Executive Summary</span>
+                                        <div class="md:hidden font-data-mono text-[11px] text-outline mt-0.5">Compliance
+                                            • Oct 15, 2023</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden md:block col-span-3 font-body-md text-body-md text-on-surface-variant">
+                                    Compliance Standards</div>
+                                <div
+                                    class="col-span-3 md:col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant">
+                                    2023-10-15</div>
+                                <div class="col-span-3 md:col-span-2 flex justify-end">
+                                    <span
+                                        class="px-2 py-0.5 rounded text-[10px] font-label-caps border border-outline text-outline bg-surface-container flex items-center gap-1">
+                                        <div class="w-1.5 h-1.5 rounded-sm bg-outline"></div> Internal
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Item 3 -->
+                            <div
+                                class="grid grid-cols-12 gap-sm px-md py-sm border-b border-outline-variant/50 hover:bg-surface-variant/30 transition-colors items-center group cursor-pointer">
+                                <div class="col-span-6 md:col-span-5 flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-outline text-[18px]"
+                                        data-icon="terminal">terminal</span>
+                                    <div>
+                                        <span
+                                            class="font-body-md text-body-md text-on-surface font-medium group-hover:text-primary transition-colors">Core
+                                            Routing Architecture Diagrams</span>
+                                        <div class="md:hidden font-data-mono text-[11px] text-outline mt-0.5">Manuals •
+                                            Sep 28, 2023</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden md:block col-span-3 font-body-md text-body-md text-on-surface-variant">
+                                    System Manuals</div>
+                                <div
+                                    class="col-span-3 md:col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant">
+                                    2023-09-28</div>
+                                <div class="col-span-3 md:col-span-2 flex justify-end">
+                                    <span
+                                        class="px-2 py-0.5 rounded text-[10px] font-label-caps border border-error text-error bg-error/10 flex items-center gap-1">
+                                        <div class="w-1.5 h-1.5 rounded-sm bg-error"></div> Restricted
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Item 4 -->
+                            <div
+                                class="grid grid-cols-12 gap-sm px-md py-sm hover:bg-surface-variant/30 transition-colors items-center group cursor-pointer">
+                                <div class="col-span-6 md:col-span-5 flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-outline text-[18px]"
+                                        data-icon="public">public</span>
+                                    <div>
+                                        <span
+                                            class="font-body-md text-body-md text-on-surface font-medium group-hover:text-primary transition-colors">Public
+                                            Vulnerability Disclosure Policy</span>
+                                        <div class="md:hidden font-data-mono text-[11px] text-outline mt-0.5">SOPs • Aug
+                                            12, 2023</div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden md:block col-span-3 font-body-md text-body-md text-on-surface-variant">
+                                    Protocols &amp; SOPs</div>
+                                <div
+                                    class="col-span-3 md:col-span-2 text-right font-data-mono text-data-mono text-on-surface-variant">
+                                    2023-08-12</div>
+                                <div class="col-span-3 md:col-span-2 flex justify-end">
+                                    <span
+                                        class="px-2 py-0.5 rounded text-[10px] font-label-caps border border-secondary text-secondary bg-secondary/10 flex items-center gap-1">
+                                        <div class="w-1.5 h-1.5 rounded-sm bg-secondary"></div> Public
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="p-sm border-t border-outline-variant flex justify-center bg-surface-container-lowest">
+                            <button
+                                class="font-label-caps text-label-caps text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-xs">
+                                Load More <span class="material-symbols-outlined text-[16px]"
+                                    data-icon="expand_more">expand_more</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+                <!-- Right Sidebar (Quick Links) -->
+                <aside class="flex flex-col gap-lg">
+                    <div class="glass-panel p-md rounded flex flex-col gap-md">
+                        <h3
+                            class="font-label-caps text-label-caps text-outline tracking-widest border-b border-outline-variant pb-xs">
+                            Commonly Referenced</h3>
+                        <div class="flex flex-col gap-sm">
+                            <a class="flex items-center gap-sm text-on-surface hover:text-primary transition-colors group"
+                                href="#">
+                                <div
+                                    class="w-8 h-8 rounded bg-surface-container flex items-center justify-center border border-outline-variant group-hover:border-primary/50 transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary"
+                                        data-icon="code">code</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-body-md text-body-md font-medium">API Reference</div>
+                                    <div class="font-data-mono text-[10px] text-outline">v2.4.1 Documentation</div>
+                                </div>
+                            </a>
+                            <a class="flex items-center gap-sm text-on-surface hover:text-secondary transition-colors group"
+                                href="#">
+                                <div
+                                    class="w-8 h-8 rounded bg-surface-container flex items-center justify-center border border-outline-variant group-hover:border-secondary/50 transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-outline group-hover:text-secondary"
+                                        data-icon="contact_emergency">contact_emergency</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-body-md text-body-md font-medium">Emergency Contacts</div>
+                                    <div class="font-data-mono text-[10px] text-outline">Escalation Matrix</div>
+                                </div>
+                            </a>
+                            <a class="flex items-center gap-sm text-on-surface hover:text-tertiary-fixed-dim transition-colors group"
+                                href="#">
+                                <div
+                                    class="w-8 h-8 rounded bg-surface-container flex items-center justify-center border border-outline-variant group-hover:border-tertiary-fixed-dim/50 transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-outline group-hover:text-tertiary-fixed-dim"
+                                        data-icon="gavel">gavel</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="font-body-md text-body-md font-medium">Legal Framework</div>
+                                    <div class="font-data-mono text-[10px] text-outline">Terms &amp; Privacy</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- System Status Mini-Widget -->
+                    <div class="glass-panel p-md rounded border-t-2 border-t-secondary relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-b from-secondary/5 to-transparent pointer-events-none">
+                        </div>
+                        <h3 class="font-label-caps text-label-caps text-outline tracking-widest mb-md relative z-10">
+                            Documentation Server</h3>
+                        <div class="flex items-center gap-sm mb-xs relative z-10">
+                            <div
+                                class="w-2 h-2 rounded-sm bg-secondary animate-pulse shadow-[0_0_8px_rgba(78,222,163,0.6)]">
+                            </div>
+                            <span class="font-data-mono text-data-mono text-secondary">SYNC ACTIVE</span>
+                        </div>
+                        <p class="font-data-mono text-[11px] text-on-surface-variant relative z-10">Last sync: 2 mins
+                            ago<br />Node: us-east-doc-04</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

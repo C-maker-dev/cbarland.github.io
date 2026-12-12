@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NEO-CYBER | Épargne &amp; Investissements</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top-color: rgba(255, 255, 255, 0.2);
+            border-left-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 219, 233, 0.3);
+        }
+
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 219, 233, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .vault-gradient {
+            background: radial-gradient(circle at center, rgba(0, 219, 233, 0.15) 0%, transparent 70%);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1d2026",
+                        "background": "#10131a",
+                        "surface-container-highest": "#32353c",
+                        "outline-variant": "#3b494b",
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "surface": "#10131a",
+                        "on-primary": "#00363a",
+                        "secondary-container": "#7000ff",
+                        "inverse-surface": "#e1e2eb",
+                        "tertiary-fixed-dim": "#b6c4ff",
+                        "surface-dim": "#10131a",
+                        "surface-container-lowest": "#0b0e14",
+                        "tertiary": "#f6f5ff",
+                        "primary-fixed": "#7df4ff",
+                        "on-tertiary": "#00277f",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#d0d8ff",
+                        "surface-tint": "#00dbe9",
+                        "on-primary-fixed-variant": "#004f54",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#006970",
+                        "inverse-on-surface": "#2e3037",
+                        "secondary": "#d1bcff",
+                        "on-tertiary-container": "#004fe8",
+                        "tertiary-fixed": "#dce1ff",
+                        "on-secondary-fixed": "#23005b",
+                        "primary-container": "#00f0ff",
+                        "surface-container-high": "#272a31",
+                        "on-secondary": "#3c0090",
+                        "on-surface": "#e1e2eb",
+                        "on-primary-container": "#006970",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "on-tertiary-fixed": "#001550",
+                        "on-background": "#e1e2eb",
+                        "primary": "#dbfcff",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-primary-fixed": "#002022",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#191c22",
+                        "outline": "#849495",
+                        "surface-variant": "#32353c",
+                        "on-secondary-container": "#ddcdff",
+                        "surface-bright": "#363940",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-fixed-variant": "#003ab2",
+                        "on-surface-variant": "#b9cacb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden selection:bg-surface-tint selection:text-on-primary">
+    <!-- Sidebar Navigation Shell -->
+    <aside
+        class="hidden md:flex flex-col h-screen p-base bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/20 shadow-[0_0_15px_rgba(0,219,233,0.1)] fixed left-0 top-0 w-64 z-[100]">
+        <a href="../Bank_APP.html" class="block mb-10 px-4 group">
+            <h1 class="font-display-lg text-display-lg text-surface-tint tracking-tighter group-hover:brightness-125 transition-all">NEO-CYBER</h1>
+            <p class="font-label-sm text-label-sm text-on-surface-variant opacity-60 uppercase tracking-widest">
+                Institutional Grade</p>
+        </a>
+        <nav class="flex-1 space-y-2">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-white/5 hover:opacity-100 transition-all active:scale-95 duration-200"
+                href="../Bank_APP.html">
+                <span class="material-symbols-outlined">grid_view</span>
+                <span class="font-body-md text-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-white/5 hover:opacity-100 transition-all active:scale-95 duration-200"
+                href="Transactions.html">
+                <span class="material-symbols-outlined">swap_horiz</span>
+                <span class="font-body-md text-body-md">Transactions</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-white/5 hover:opacity-100 transition-all active:scale-95 duration-200"
+                href="Paiements.html">
+                <span class="material-symbols-outlined">credit_card</span>
+                <span class="font-body-md text-body-md">Cards</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-primary-fixed-dim bg-primary-fixed-dim/10 border-r-2 border-primary-fixed-dim transition-all active:scale-95 duration-200"
+                href="Epargne.html">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span class="font-body-md text-body-md">Savings</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-white/5 hover:opacity-100 transition-all active:scale-95 duration-200"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-body-md text-body-md">Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-white/10 space-y-2">
+            <a href="Transactions.html"
+                class="block text-center w-full bg-primary-fixed-dim text-on-primary-fixed font-bold py-3 mb-4 glow-cyan hover:opacity-90 active:scale-95 transition-all">
+                Nouveau Transfert
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-white/5 transition-all"
+                href="#">
+                <span class="material-symbols-outlined">help_outline</span>
+                <span>Support</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-white/5 transition-all"
+                href="#">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Top Navigation Shell -->
+    <header
+        class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] z-50 flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop bg-background/60 backdrop-blur-xl border-b border-white/10">
+        <div class="flex items-center gap-4">
+            <div class="md:hidden">
+                <span class="material-symbols-outlined text-primary-fixed-dim">menu</span>
+            </div>
+            <div class="relative group">
+                <span
+                    class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
+                <input
+                    class="bg-surface-container-lowest border border-white/10 pl-10 pr-4 py-1.5 focus:outline-none focus:ring-1 focus:ring-surface-tint text-label-md w-48 md:w-64 transition-all"
+                    placeholder="Rechercher actifs..." type="text" />
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="hidden md:flex gap-4">
+                <span
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed-dim cursor-pointer transition-colors">notifications</span>
+                <span
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed-dim cursor-pointer transition-colors">account_balance</span>
+            </div>
+            <div class="flex items-center gap-3 border-l border-white/10 pl-6">
+                <div class="text-right hidden sm:block">
+                    <p class="font-label-md text-on-surface leading-tight">Alex Vance</p>
+                    <p class="text-[10px] text-surface-tint uppercase tracking-tighter">Status: Apex</p>
+                </div>
+                <div class="w-10 h-10 rounded-full border border-surface-tint/50 p-0.5">
+                    <img class="w-full h-full object-cover rounded-full"
+                        data-alt="A high-definition close-up portrait of a futuristic professional with cybernetic enhancements and sleek metallic textures. The background is a dark, tech-focused environment with subtle cyan light highlights reflecting off polished surfaces. The aesthetic is ultra-modern, clean, and highly detailed, conveying an institutional-grade security professional."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPusaaLPyqCxg0uMFgGSINLDLTElxSTJ9YnSMU5L4yjX5Vwonj1D8QXeg55aGH10vAxbpC-aJHVoRw6nwKGUnhiFjevPEBOgeqihm3o5NogPztWc1ej03rzypvjsYZA7KIYUWWjfb4q9xr7zj0OypPsCcF-FGjoqh6we18yfEKwpwLUHSiqQDfzPEH1umZVPKD-YRvvtNJPt98sTffdXTRx-aedS3ptj9Hy7uKyK3KoXwxhJXoZ6TC" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="pt-24 pb-12 px-margin-mobile md:px-margin-desktop md:ml-64 transition-all relative overflow-hidden">
+        <!-- Background Atmospheric Element -->
+
+        <!-- Real-time Ticker -->
+        <div class="mb-8 glass-card py-2 overflow-hidden border-x-0">
+            <div class="ticker-wrap flex items-center">
+                <div class="ticker-move flex gap-12 items-center">
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">BTC/USD</span><span
+                            class="text-primary-fixed-dim">64,231.00</span><span
+                            class="text-[10px] text-primary-fixed-dim">▲ 2.4%</span></div>
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">ETH/USD</span><span
+                            class="text-on-surface">3,452.12</span><span class="text-[10px] text-error">▼ 0.8%</span>
+                    </div>
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">TSLA</span><span
+                            class="text-on-surface">178.44</span><span class="text-[10px] text-primary-fixed-dim">▲
+                            1.2%</span></div>
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">AAPL</span><span
+                            class="text-on-surface">192.30</span><span class="text-[10px] text-primary-fixed-dim">▲
+                            0.4%</span></div>
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">EUR/USD</span><span
+                            class="text-on-surface">1.0854</span><span
+                            class="text-[10px] text-on-surface-variant">0.0%</span></div>
+                    <!-- Duplicated for seamless loop -->
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">BTC/USD</span><span
+                            class="text-primary-fixed-dim">64,231.00</span><span
+                            class="text-[10px] text-primary-fixed-dim">▲ 2.4%</span></div>
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">ETH/USD</span><span
+                            class="text-on-surface">3,452.12</span><span class="text-[10px] text-error">▼ 0.8%</span>
+                    </div>
+                    <div class="flex items-center gap-2"><span class="font-label-md text-on-surface">TSLA</span><span
+                            class="text-on-surface">178.44</span><span class="text-[10px] text-primary-fixed-dim">▲
+                            1.2%</span></div>
+                </div>
+            </div>
+        </div>
+        <!-- Dashboard Header -->
+        <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-10">
+            <div>
+                <h2 class="font-display-lg text-display-lg text-on-surface">Portefeuille d'Épargne</h2>
+                <p class="text-on-surface-variant font-label-md uppercase tracking-widest mt-2">Projection de
+                    croissance: <span class="text-primary-fixed-dim">+12.4% ANNUEL</span></p>
+            </div>
+            <div class="flex gap-4">
+                <button
+                    class="px-6 py-3 border border-surface-tint text-surface-tint font-label-md hover:bg-surface-tint/10 transition-all">ANALYSES
+                    IA</button>
+                <button
+                    class="px-6 py-3 bg-primary-fixed-dim text-on-primary-fixed font-bold font-label-md glow-cyan">OPTIMISER</button>
+            </div>
+        </div>
+        <!-- Main Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <!-- Vaults Visualization -->
+            <div class="md:col-span-8 space-y-gutter">
+                <div class="glass-card p-8 min-h-[400px] relative overflow-hidden flex flex-col justify-between">
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 vault-gradient rounded-full -translate-y-1/2 translate-x-1/2 opacity-30">
+                    </div>
+                    <div class="relative z-10 flex justify-between items-start">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md">Coffres d'Épargne</h3>
+                            <p class="text-on-surface-variant mt-1">Actifs sécurisés sur le réseau NEO-CYBER</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-on-surface-variant text-label-sm uppercase">Total Épargné</span>
+                            <p class="text-display-lg text-display-lg text-primary-fixed-dim">€142,500.00</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 relative z-10">
+                        <!-- Vault Item 1 -->
+                        <div class="group cursor-pointer">
+                            <div
+                                class="glass-card p-6 border-white/5 group-hover:border-surface-tint/50 transition-all group-hover:bg-white/10">
+                                <span class="material-symbols-outlined text-surface-tint mb-4">rocket_launch</span>
+                                <h4 class="font-label-md mb-1">Objectif Lune</h4>
+                                <p class="text-headline-md text-headline-md font-bold">€85,000</p>
+                                <div class="mt-4 w-full bg-white/5 h-1 relative">
+                                    <div class="absolute top-0 left-0 h-full bg-surface-tint shadow-[0_0_8px_rgba(0,219,233,1)]"
+                                        style="width: 75%;"></div>
+                                </div>
+                                <p class="text-[10px] text-on-surface-variant mt-2 uppercase tracking-tighter">75% de
+                                    l'objectif atteint</p>
+                            </div>
+                        </div>
+                        <!-- Vault Item 2 -->
+                        <div class="group cursor-pointer">
+                            <div
+                                class="glass-card p-6 border-white/5 group-hover:border-surface-tint/50 transition-all group-hover:bg-white/10">
+                                <span class="material-symbols-outlined text-surface-tint mb-4">emergency</span>
+                                <h4 class="font-label-md mb-1">Sécurité Apex</h4>
+                                <p class="text-headline-md text-headline-md font-bold">€45,000</p>
+                                <div class="mt-4 w-full bg-white/5 h-1 relative">
+                                    <div class="absolute top-0 left-0 h-full bg-primary-fixed-dim shadow-[0_0_8px_rgba(0,219,233,1)]"
+                                        style="width: 100%;"></div>
+                                </div>
+                                <p class="text-[10px] text-primary-fixed-dim mt-2 uppercase tracking-tighter">Objectif
+                                    Rempli</p>
+                            </div>
+                        </div>
+                        <!-- Vault Item 3 -->
+                        <div class="group cursor-pointer">
+                            <div
+                                class="glass-card p-6 border-white/5 group-hover:border-surface-tint/50 transition-all group-hover:bg-white/10">
+                                <span class="material-symbols-outlined text-surface-tint mb-4">home_work</span>
+                                <h4 class="font-label-md mb-1">Immobilier Core</h4>
+                                <p class="text-headline-md text-headline-md font-bold">€12,500</p>
+                                <div class="mt-4 w-full bg-white/5 h-1 relative">
+                                    <div class="absolute top-0 left-0 h-full bg-surface-tint shadow-[0_0_8px_rgba(0,219,233,1)]"
+                                        style="width: 25%;"></div>
+                                </div>
+                                <p class="text-[10px] text-on-surface-variant mt-2 uppercase tracking-tighter">Phase de
+                                    démarrage</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Growth Visualization -->
+                <div class="glass-card p-8 h-[350px] relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-headline-md text-headline-md">Projection de Croissance</h3>
+                        <div class="flex gap-2">
+                            <button
+                                class="px-3 py-1 text-[10px] font-bold border border-white/20 hover:border-surface-tint transition-all">1
+                                AN</button>
+                            <button
+                                class="px-3 py-1 text-[10px] font-bold border border-surface-tint bg-surface-tint/10 text-surface-tint">5
+                                ANS</button>
+                            <button
+                                class="px-3 py-1 text-[10px] font-bold border border-white/20 hover:border-surface-tint transition-all">10
+                                ANS</button>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-48 mt-8 scanline">
+                        <!-- Simplified Neon Chart Placeholder -->
+                        <svg class="w-full h-full overflow-visible" viewbox="0 0 800 200">
+                            <defs>
+                                <lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="rgba(0, 219, 233, 0.3)"></stop>
+                                    <stop offset="100%" stop-color="transparent"></stop>
+                                </lineargradient>
+                            </defs>
+                            <path d="M0,180 Q100,160 200,170 T400,120 T600,80 T800,20" fill="none"
+                                filter="drop-shadow(0 0 5px rgba(0,219,233,0.8))" stroke="#00dbe9" stroke-width="3">
+                            </path>
+                            <path d="M0,180 Q100,160 200,170 T400,120 T600,80 T800,20 V200 H0 Z"
+                                fill="url(#chartGradient)"></path>
+                            <!-- Current Indicator -->
+                            <circle cx="600" cy="80" fill="#00dbe9" r="4"></circle>
+                            <text fill="#e1e2eb" font-family="Geist" font-size="12" x="610" y="75">PROJETÉ: €485K</text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-4 mt-4 border-t border-white/5 pt-4">
+                        <div class="text-center">
+                            <p class="text-[10px] text-on-surface-variant uppercase">Initial</p>
+                            <p class="font-label-md">€142K</p>
+                        </div>
+                        <div class="text-center border-l border-white/5">
+                            <p class="text-[10px] text-on-surface-variant uppercase">Compounding</p>
+                            <p class="font-label-md text-primary-fixed-dim">8.5% avg</p>
+                        </div>
+                        <div class="text-center border-l border-white/5">
+                            <p class="text-[10px] text-on-surface-variant uppercase">Volatilité</p>
+                            <p class="font-label-md">Basse</p>
+                        </div>
+                        <div class="text-center border-l border-white/5">
+                            <p class="text-[10px] text-on-surface-variant uppercase">Confiance</p>
+                            <p class="font-label-md text-primary-fixed-dim">98.2%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Portfolio sidebar -->
+            <div class="md:col-span-4 space-y-gutter">
+                <div class="glass-card p-6 h-full border-surface-tint/20">
+                    <h3 class="font-headline-md text-headline-md mb-6">Allocation d'Actifs</h3>
+                    <div class="space-y-6">
+                        <!-- Asset category 1 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-label-md">Crypto-Actifs</span>
+                                <span class="text-primary-fixed-dim">45%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                                <div class="bg-surface-tint h-full" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                        <!-- Asset category 2 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-label-md">Actions Tech</span>
+                                <span class="text-on-surface">30%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                                <div class="bg-primary-fixed h-full" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                        <!-- Asset category 3 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-label-md">Liquidités</span>
+                                <span class="text-on-surface">15%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                                <div class="bg-surface-variant h-full" style="width: 15%;"></div>
+                            </div>
+                        </div>
+                        <!-- Asset category 4 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-label-md">Commodités</span>
+                                <span class="text-on-surface">10%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                                <div class="bg-outline h-full" style="width: 10%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-white/10">
+                        <h4 class="font-label-md text-on-surface-variant uppercase tracking-widest mb-6">Performances
+                            Live</h4>
+                        <ul class="space-y-4">
+                            <li
+                                class="flex items-center justify-between p-3 bg-white/5 border border-white/5 hover:border-surface-tint/30 transition-all cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 flex items-center justify-center bg-orange-500/10 text-orange-400 rounded-lg">
+                                        <span class="material-symbols-outlined text-[20px]">currency_bitcoin</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-label-md">Bitcoin</p>
+                                        <p class="text-[10px] text-on-surface-variant">0.452 BTC</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-label-md">€29,032</p>
+                                    <p class="text-[10px] text-primary-fixed-dim">+4.2%</p>
+                                </div>
+                            </li>
+                            <li
+                                class="flex items-center justify-between p-3 bg-white/5 border border-white/5 hover:border-surface-tint/30 transition-all cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 flex items-center justify-center bg-blue-500/10 text-blue-400 rounded-lg">
+                                        <span class="material-symbols-outlined text-[20px]">data_object</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-label-md">NVDA (AI Core)</p>
+                                        <p class="text-[10px] text-on-surface-variant">12 Shares</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-label-md">€11,280</p>
+                                    <p class="text-[10px] text-primary-fixed-dim">+1.8%</p>
+                                </div>
+                            </li>
+                            <li
+                                class="flex items-center justify-between p-3 bg-white/5 border border-white/5 hover:border-surface-tint/30 transition-all cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 flex items-center justify-center bg-purple-500/10 text-purple-400 rounded-lg">
+                                        <span class="material-symbols-outlined text-[20px]">blur_on</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-label-md">Ethereum</p>
+                                        <p class="text-[10px] text-on-surface-variant">4.2 ETH</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-label-md">€14,498</p>
+                                    <p class="text-[10px] text-error">-0.5%</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <button
+                            class="w-full mt-8 py-3 border border-dashed border-white/20 text-on-surface-variant font-label-md hover:border-surface-tint hover:text-on-surface transition-all">
+                            + AJOUTER UN ACTIF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Recent Activity Table-less Section -->
+        <div class="mt-gutter glass-card p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="font-headline-md text-headline-md">Opérations Récentes</h3>
+                <a class="text-primary-fixed-dim font-label-md flex items-center gap-2 hover:underline" href="Transactions.html">Voir Tout <span
+                        class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+            </div>
+            <div class="space-y-2">
+                <!-- Transaction Row -->
+                <div
+                    class="group flex items-center justify-between p-4 hover:bg-white/5 transition-all border-b border-white/5 last:border-0">
+                    <div class="flex items-center gap-6">
+                        <span class="material-symbols-outlined text-surface-tint opacity-50">arrow_upward</span>
+                        <div>
+                            <p class="font-label-md text-on-surface">Virement vers "Objectif Lune"</p>
+                            <p class="text-[10px] text-on-surface-variant">Aujourd'hui, 14:23 • Récurrent</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md">+ €2,500.00</p>
+                        <p class="text-[10px] text-primary-fixed-dim uppercase">Confirmé</p>
+                    </div>
+                </div>
+                <!-- Transaction Row -->
+                <div
+                    class="group flex items-center justify-between p-4 hover:bg-white/5 transition-all border-b border-white/5 last:border-0">
+                    <div class="flex items-center gap-6">
+                        <span class="material-symbols-outlined text-error opacity-50">shopping_cart</span>
+                        <div>
+                            <p class="font-label-md text-on-surface">Achat fractional NVDA</p>
+                            <p class="text-[10px] text-on-surface-variant">Hier, 22:10 • Courtage</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md">- €450.00</p>
+                        <p class="text-[10px] text-on-surface-variant uppercase">Traité</p>
+                    </div>
+                </div>
+                <!-- Transaction Row -->
+                <div
+                    class="group flex items-center justify-between p-4 hover:bg-white/5 transition-all border-b border-white/5 last:border-0">
+                    <div class="flex items-center gap-6">
+                        <span class="material-symbols-outlined text-surface-tint opacity-50">bolt</span>
+                        <div>
+                            <p class="font-label-md text-on-surface">Récompense de Staking (NEO)</p>
+                            <p class="text-[10px] text-on-surface-variant">12 Mars, 09:15 • Protocole</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md">+ €12.42</p>
+                        <p class="text-[10px] text-primary-fixed-dim uppercase">Confirmé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest/90 backdrop-blur-xl border-t border-white/10 flex justify-around items-center py-3 z-[100]">
+        <a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70 hover:text-primary-fixed-dim transition-colors" href="../Bank_APP.html">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="text-[10px] uppercase font-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70 hover:text-primary-fixed-dim transition-colors" href="Transactions.html">
+            <span class="material-symbols-outlined">swap_horiz</span>
+            <span class="text-[10px] uppercase font-label-sm">Flux</span>
+        </a>
+        <div class="relative -top-6">
+            <a href="Transactions.html"
+                class="bg-primary-fixed-dim w-14 h-14 rounded-full flex items-center justify-center text-on-primary-fixed glow-cyan">
+                <span class="material-symbols-outlined text-[32px]">add</span>
+            </a>
+        </div>
+        <a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70 hover:text-primary-fixed-dim transition-colors" href="Paiements.html">
+            <span class="material-symbols-outlined">credit_card</span>
+            <span class="text-[10px] uppercase font-label-sm">Cards</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-primary-fixed-dim" href="Epargne.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="text-[10px] uppercase font-label-sm">Savings</span>
+        </a>
+    </nav>
+    <script>
+        // Micro-interactions for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Simple mock for "real-time" ticker updates
+        setInterval(() => {
+            const btcPrice = document.querySelector('.ticker-move div:first-child span:nth-child(2)');
+            if (btcPrice) {
+                const current = parseFloat(btcPrice.innerText.replace(',', ''));
+                const change = (Math.random() - 0.5) * 5;
+                btcPrice.innerText = (current + change).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+        }, 3000);
+    </script>
+</body>
+
+</html>

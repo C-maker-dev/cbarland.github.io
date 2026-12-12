@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aegis Cyber Intelligence Advisor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .glass-panel {
+            background-color: rgba(11, 19, 38, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+        }
+
+        .glow-active {
+            box-shadow: 0 0 15px rgba(142, 213, 255, 0.2);
+            border-color: rgba(142, 213, 255, 0.4);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface": "#0b1326",
+                        "on-surface-variant": "#bdc8d1",
+                        "on-secondary-fixed": "#002113",
+                        "on-surface": "#dae2fd",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed": "#c4e7ff",
+                        "surface-bright": "#31394d",
+                        "on-primary": "#00354a",
+                        "on-tertiary": "#67001b",
+                        "error-container": "#93000a",
+                        "outline": "#87929a",
+                        "secondary-fixed": "#6ffbbe",
+                        "tertiary": "#ffbcbf",
+                        "surface-container-lowest": "#060e20",
+                        "secondary": "#4edea3",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-container": "#8c0028",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "on-error": "#690005",
+                        "background": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "primary-container": "#38bdf8",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#3e484f",
+                        "surface-tint": "#7bd0ff",
+                        "on-primary-fixed-variant": "#004c69",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "tertiary-container": "#ff929a",
+                        "on-secondary": "#003824",
+                        "primary": "#8ed5ff",
+                        "tertiary-fixed": "#ffdadb",
+                        "inverse-primary": "#00668a",
+                        "on-secondary-container": "#00311f",
+                        "secondary-container": "#00a572",
+                        "surface-container": "#171f33",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#001e2c",
+                        "on-primary-container": "#004965",
+                        "surface-container-highest": "#2d3449",
+                        "on-background": "#dae2fd",
+                        "surface-dim": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden selection:bg-primary/30">
+    <!-- Sidebar Navigation -->
+    <nav
+        class="bg-surface-container border-r border-outline-variant fixed left-0 top-0 h-full w-[280px] hidden md:flex flex-col gap-xs pt-xl z-40">
+        <a href="CyberMind_APP.html" class="px-md mb-lg block hover:opacity-85">
+            <h1 class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">Aegis AI Core</h1>
+            <p class="font-data-mono text-data-mono text-on-surface-variant mt-base">Protocol Level 4 Active</p>
+        </a>
+        <div class="flex-1 overflow-y-auto scrollbar-hide flex flex-col gap-base mt-xs">
+            <!-- Active Tab -->
+            <a class="flex items-center gap-sm text-secondary font-semibold border-l-2 border-secondary bg-secondary/10 px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 group"
+                href="CyberMind_APP.html">
+                <span class="material-symbols-outlined icon-fill">chat_bubble</span>
+                <span class="font-body-md text-body-md">Intelligence Chat</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-md py-xs hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 group active:translate-x-1 cursor-pointer"
+                href="Tools/Assets/Assets.html">
+                <span class="material-symbols-outlined">account_tree</span>
+                <span class="font-body-md text-body-md">Security Assets</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-md py-xs hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 group active:translate-x-1 cursor-pointer"
+                href="Tools/Health_System/System_Health.html">
+                <span class="material-symbols-outlined">health_and_safety</span>
+                <span class="font-body-md text-body-md">System Health</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-md py-xs hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 group active:translate-x-1 cursor-pointer"
+                href="Tools/Threats_Map/Map.html">
+                <span class="material-symbols-outlined">public</span>
+                <span class="font-body-md text-body-md">Threat Maps</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-md py-xs hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 group active:translate-x-1 cursor-pointer"
+                href="Tools/Incidents_history/Incidents_history.html">
+                <span class="material-symbols-outlined">history</span>
+                <span class="font-body-md text-body-md">Incident History</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant px-md py-xs hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 group active:translate-x-1 cursor-pointer"
+                href="Tools/Documentations/Documentation.html">
+                <span class="material-symbols-outlined">description</span>
+                <span class="font-body-md text-body-md">Documentation</span>
+            </a>
+            <!-- Recent History Section -->
+            <div class="mt-lg px-md">
+                <p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">RECENT SESSIONS</p>
+                <div class="flex flex-col gap-base">
+                    <a class="flex items-center gap-sm text-on-surface-variant hover:text-primary transition-colors text-sm py-1 truncate"
+                        href="#">
+                        <span class="material-symbols-outlined text-[16px]">history</span>
+                        <span>Phishing Vulnerability Assessment</span>
+                    </a>
+                    <a class="flex items-center gap-sm text-on-surface-variant hover:text-primary transition-colors text-sm py-1 truncate"
+                        href="#">
+                        <span class="material-symbols-outlined text-[16px]">history</span>
+                        <span>Firewall Audit Q3</span>
+                    </a>
+                    <a class="flex items-center gap-sm text-on-surface-variant hover:text-primary transition-colors text-sm py-1 truncate"
+                        href="#">
+                        <span class="material-symbols-outlined text-[16px]">history</span>
+                        <span>Malware Sandbox Analysis</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="p-md border-t border-outline-variant flex flex-col gap-sm">
+            <button
+                class="w-full bg-primary text-[#0A0F1C] font-semibold py-sm rounded-lg hover:shadow-[0_0_15px_rgba(142,213,255,0.4)] transition-all flex items-center justify-center gap-sm">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                Deploy New Scanner
+            </button>
+            <div class="flex justify-between items-center mt-sm px-xs">
+                <a class="text-on-surface-variant hover:text-primary" href="#" title="Security Logs"><span
+                        class="material-symbols-outlined">terminal</span></a>
+                <a class="text-on-surface-variant hover:text-primary" href="#" title="API Settings"><span
+                        class="material-symbols-outlined">api</span></a>
+            </div>
+            <div class="mt-sm flex items-center gap-sm">
+                <img alt="System Operator Profile"
+                    class="w-8 h-8 rounded-full border border-outline-variant object-cover"
+                    data-alt="A futuristic avatar of a system operator, cyberpunk aesthetic, dark blue and glowing green accents, sleek tech suit, high contrast lighting, intricate details."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmsox50FHccOzdBodBc1VTUpF6Xi3Es7FZQ4hoac73kpYNRPfRuHHblg_W_Roqsho8jaAvYDw8S0Dxqm6ZU5J49L0r-w-rXf-CJDgIFjts7wnhvNUn4EB1Rn0TMqiPaq-vclYOZ7yVOTVD_q_qM8a8JNAMJAdZbFSyGILT523HbFYjoziUO7ZinjQboYhPLVDUMwgcUcz1Rtt4UZe7ow-xpT1bUWzHXe-VylB-5blJA3kQui5lKbHBlwDBeYFOYyTLwVfMlM7lxTE" />
+                <div class="flex flex-col">
+                    <span class="font-data-mono text-[11px] text-on-surface">SYS_OP_01</span>
+                    <span class="text-[10px] text-secondary">Authenticated</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Chat Canvas -->
+    <main
+        class="flex-1 ml-0 md:ml-[280px] flex flex-col h-screen relative bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-surface-container-high/20 via-background to-background">
+        <!-- Header -->
+        <header
+            class="h-16 border-b border-outline-variant glass-panel sticky top-0 z-30 flex items-center justify-between px-lg shrink-0">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary">security</span>
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">Phishing Vulnerability Assessment</h2>
+                <span
+                    class="bg-secondary/10 text-secondary border border-secondary/30 px-2 py-0.5 rounded font-data-mono text-[10px] ml-sm flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> ACTIVE
+                </span>
+            </div>
+            <div class="flex items-center gap-md text-on-surface-variant">
+                <button class="hover:text-primary transition-colors"><span
+                        class="material-symbols-outlined">download</span></button>
+                <button class="hover:text-primary transition-colors"><span
+                        class="material-symbols-outlined">more_vert</span></button>
+            </div>
+        </header>
+        <!-- Chat History -->
+        <div class="flex-1 overflow-y-auto p-lg flex flex-col gap-xl scrollbar-hide pb-32">
+            <!-- User Message -->
+            <div class="flex justify-end w-full">
+                <div
+                    class="max-w-[70%] bg-surface-container-high rounded-xl rounded-tr-sm p-md border border-outline-variant text-on-surface">
+                    <p class="font-body-md text-body-md">Analyze the latest simulated phishing campaign results for the
+                        EMEA branch. I need a summary of vulnerabilities and immediate action items.</p>
+                </div>
+            </div>
+            <!-- AI Response -->
+            <div class="flex justify-start w-full gap-md">
+                <div
+                    class="w-8 h-8 rounded bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0 mt-1">
+                    <span class="material-symbols-outlined text-primary text-[18px]">smart_toy</span>
+                </div>
+                <div class="max-w-[85%] flex flex-col gap-md">
+                    <div class="glass-panel rounded-xl rounded-tl-sm p-md text-on-surface glow-active">
+                        <h3 class="font-headline-sm text-headline-sm mb-sm text-primary">Analysis Complete: EMEA
+                            Phishing Campaign</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                            The simulated campaign "Urgent Payroll Update" yielded a 24% click rate and an 8% credential
+                            harvest rate across 1,200 recipients in the EMEA division. This indicates a high
+                            vulnerability to urgency-based social engineering tactics.
+                        </p>
+                        <!-- Data Table -->
+                        <div
+                            class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-lowest/50 mb-md">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-outline-variant bg-surface-container-low/50">
+                                        <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">
+                                            Department</th>
+                                        <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">Sent
+                                        </th>
+                                        <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">Clicked
+                                        </th>
+                                        <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">
+                                            Harvested</th>
+                                        <th class="p-sm font-label-caps text-label-caps text-on-surface-variant">Risk
+                                            Level</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-data-mono text-data-mono">
+                                    <tr class="border-b border-outline-variant/50 hover:bg-surface-variant/30">
+                                        <td class="p-sm text-on-surface">Finance</td>
+                                        <td class="p-sm text-on-surface-variant">150</td>
+                                        <td class="p-sm text-on-surface-variant">42 (28%)</td>
+                                        <td class="p-sm text-tertiary">15 (10%)</td>
+                                        <td class="p-sm"><span class="text-tertiary flex items-center gap-1"><span
+                                                    class="w-2 h-2 rounded bg-tertiary"></span> Critical</span></td>
+                                    </tr>
+                                    <tr class="border-b border-outline-variant/50 hover:bg-surface-variant/30">
+                                        <td class="p-sm text-on-surface">HR</td>
+                                        <td class="p-sm text-on-surface-variant">80</td>
+                                        <td class="p-sm text-on-surface-variant">20 (25%)</td>
+                                        <td class="p-sm text-error">5 (6.2%)</td>
+                                        <td class="p-sm"><span class="text-error flex items-center gap-1"><span
+                                                    class="w-2 h-2 rounded bg-error"></span> High</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-surface-variant/30">
+                                        <td class="p-sm text-on-surface">Engineering</td>
+                                        <td class="p-sm text-on-surface-variant">400</td>
+                                        <td class="p-sm text-on-surface-variant">32 (8%)</td>
+                                        <td class="p-sm text-secondary">2 (0.5%)</td>
+                                        <td class="p-sm"><span class="text-secondary flex items-center gap-1"><span
+                                                    class="w-2 h-2 rounded bg-secondary"></span> Low</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            <strong>Immediate Action Required:</strong> Targeted security awareness training for Finance
+                            and HR departments, focusing on credential handling and verifying internal communication
+                            channels.
+                        </p>
+                    </div>
+                    <!-- Suggested Actions (Bento-style layout) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-sm mt-xs">
+                        <a href="Tools/Health_System/System_Health.html"
+                            class="bg-surface-container border border-outline-variant rounded-lg p-sm flex items-start gap-sm hover:border-primary/50 hover:bg-surface-variant/50 transition-all text-left group">
+                            <span
+                                class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">table_chart</span>
+                            <div>
+                                <span class="block font-body-md text-on-surface mb-1">Generate Remediation
+                                    Spreadsheet</span>
+                                <span class="block font-data-mono text-[11px] text-on-surface-variant">Export
+                                    .xlsx</span>
+                            </div>
+                        </a>
+                        <a href="Tools/Presentations_view/Presentation_view.html"
+                            class="bg-surface-container border border-outline-variant rounded-lg p-sm flex items-start gap-sm hover:border-primary/50 hover:bg-surface-variant/50 transition-all text-left group">
+                            <span
+                                class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">slideshow</span>
+                            <div>
+                                <span class="block font-body-md text-on-surface mb-1">Create Executive Summary
+                                    Slides</span>
+                                <span class="block font-data-mono text-[11px] text-on-surface-variant">Export
+                                    .pptx</span>
+                            </div>
+                        </a>
+                        <a href="Tools/Threats_Map/Map.html"
+                            class="bg-surface-container border border-outline-variant rounded-lg p-sm flex items-start gap-sm hover:border-primary/50 hover:bg-surface-variant/50 transition-all text-left group">
+                            <span
+                                class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">polyline</span>
+                            <div>
+                                <span class="block font-body-md text-on-surface mb-1">Illustrate Attack Vector</span>
+                                <span class="block font-data-mono text-[11px] text-on-surface-variant">Generate
+                                    Diagram</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Input Area -->
+        <div
+            class="absolute bottom-0 left-0 w-full p-lg bg-gradient-to-t from-background via-background to-transparent pt-xl">
+            <div class="max-w-4xl mx-auto">
+                <div
+                    class="glass-panel rounded-xl p-xs flex flex-col gap-xs focus-within:border-primary/50 focus-within:shadow-[0_0_15px_rgba(142,213,255,0.1)] transition-all">
+                    <textarea
+                        class="w-full bg-transparent border-none text-on-surface font-body-md focus:ring-0 resize-none h-14 p-sm placeholder-on-surface-variant/50 scrollbar-hide"
+                        placeholder="Instruct Aegis AI or ask a follow-up question..."></textarea>
+                    <div class="flex items-center justify-between px-sm pb-sm pt-xs border-t border-outline-variant/30">
+                        <div class="flex items-center gap-xs">
+                            <button
+                                class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded transition-colors"
+                                title="Attach File">
+                                <span class="material-symbols-outlined text-[20px]">attach_file</span>
+                            </button>
+                            <button
+                                class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded transition-colors"
+                                title="Generate Visualization">
+                                <span class="material-symbols-outlined text-[20px]">insert_chart</span>
+                            </button>
+                            <button
+                                class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-variant rounded transition-colors"
+                                title="Use Terminal Tool">
+                                <span class="material-symbols-outlined text-[20px]">terminal</span>
+                            </button>
+                        </div>
+                        <button
+                            class="bg-primary text-[#0A0F1C] px-md py-1.5 rounded flex items-center gap-xs font-semibold hover:shadow-[0_0_10px_rgba(142,213,255,0.3)] transition-all">
+                            <span>Execute</span>
+                            <span class="material-symbols-outlined text-[18px]">send</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center mt-xs">
+                    <span class="font-data-mono text-[10px] text-on-surface-variant/50">Aegis Intelligence AI may
+                        produce inaccurate information regarding active threats. Verify critical data.</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

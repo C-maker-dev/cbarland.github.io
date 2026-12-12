@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Global Threat Map | Aegis Cyber Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#8ed5ff",
+                        "surface-tint": "#7bd0ff",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-container": "#8c0028",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "surface-dim": "#0b1326",
+                        "on-secondary": "#003824",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#2d3449",
+                        "surface": "#0b1326",
+                        "surface-container": "#171f33",
+                        "surface-bright": "#31394d",
+                        "on-error": "#690005",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#004965",
+                        "on-primary-fixed-variant": "#004c69",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#001e2c",
+                        "on-primary": "#00354a",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "secondary-fixed-dim": "#4edea3",
+                        "background": "#0b1326",
+                        "secondary": "#4edea3",
+                        "secondary-container": "#00a572",
+                        "on-background": "#dae2fd",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bdc8d1",
+                        "tertiary": "#ffbcbf",
+                        "primary-fixed": "#c4e7ff",
+                        "outline-variant": "#3e484f",
+                        "on-tertiary": "#67001b",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#131b2e",
+                        "outline": "#87929a",
+                        "on-secondary-container": "#00311f",
+                        "inverse-primary": "#00668a",
+                        "tertiary-container": "#ff929a",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-fixed": "#ffdadb",
+                        "inverse-surface": "#dae2fd",
+                        "primary-container": "#38bdf8",
+                        "surface-container-high": "#222a3d",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-tertiary-fixed": "#40000d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+        }
+
+        .glass-panel-active {
+            border-color: rgba(142, 213, 255, 0.2);
+            box-shadow: inset 0 0 10px rgba(142, 213, 255, 0.1);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(142, 213, 255, 0.5);
+        }
+
+        .glow-critical {
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.3);
+        }
+
+        /* Map Pulse Animations */
+        @keyframes pulse-primary {
+            0% {
+                box-shadow: 0 0 0 0 rgba(142, 213, 255, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(142, 213, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(142, 213, 255, 0);
+            }
+        }
+
+        @keyframes pulse-critical {
+            0% {
+                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(244, 63, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+            }
+        }
+
+        @keyframes pulse-warning {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(245, 158, 11, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+
+        .pulse-marker-primary {
+            animation: pulse-primary 2s infinite;
+            background-color: #8ed5ff;
+        }
+
+        .pulse-marker-critical {
+            animation: pulse-critical 1.5s infinite;
+            background-color: #f43f5e;
+        }
+
+        .pulse-marker-warning {
+            animation: pulse-warning 2.5s infinite;
+            background-color: #f59e0b;
+        }
+
+        /* Scrolling Log */
+        .scrolling-log {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #3e484f transparent;
+        }
+
+        .scrolling-log::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .scrolling-log::-webkit-scrollbar-thumb {
+            background-color: #3e484f;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md h-screen w-screen flex flex-col md:flex-row">
+    <!-- Mobile Nav Toggle (Hidden on Desktop) -->
+    <div
+        class="md:hidden sticky top-0 z-50 w-full glass-panel flex justify-between items-center px-md h-16 border-b-0 border-outline-variant">
+        <span class="font-headline-sm text-headline-sm font-bold tracking-tighter text-primary">Aegis Cyber
+            Intelligence</span>
+        <button class="text-on-surface hover:text-primary transition-colors" id="mobile-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <!-- SideNavBar (Docked Left on Desktop) -->
+    <nav class="hidden md:flex flex-col gap-xs pt-xl h-full docked fixed left-0 top-0 w-[280px] bg-surface-container border-r border-outline-variant z-40"
+        id="side-nav">
+        <!-- Header -->
+        <div class="px-lg pb-lg mb-sm border-b border-outline-variant">
+            <a href="../../CyberMind_APP.html" class="flex items-center gap-sm mb-md hover:opacity-85">
+                <img class="w-10 h-10 rounded-full border border-primary/30"
+                    data-alt="A highly detailed, ultra-realistic digital portrait of a cyber security system operator avatar. The avatar is rendered in a sleek, futuristic 3D style with subtle neon blue highlights on a dark navy background. The character wears a minimalist, high-tech uniform. The lighting is dramatic, emphasizing expertise and technological sophistication, fitting a high-stakes command center aesthetic."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA9_fSFZ6sdOAufdZqzjKL7thB50kp-r9s7RGo4ifXknOLrDXA2K1keb-untt8m4xKFvPHQ3kDX79jz0tNbNiE4q7WkOeMzWpKJuwFO3nwPwxAcOHXa5NUOYNpcZGu9KlavOBFytoXp_x7oL7s13Sh_DXPlIwpBh1aM-gZ9ABK_W3ndIIxw6kDeN_V5Yujq4HIAL0wiMgFE4rly-WzuiPfS3jxL32i3FVoMevDsrQvPwFgqqRGc3sfrNAOetZI0EhF5xgaXRdiWVA" />
+                <div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">Aegis AI Core</h2>
+                    <p class="font-data-mono text-data-mono text-primary text-[10px] uppercase">Protocol Level 4 Active
+                    </p>
+                </div>
+            </a>
+            <button
+                class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-sm px-md rounded hover:shadow-[0_0_15px_rgba(142,213,255,0.3)] transition-all flex items-center justify-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]">add_circle</span>
+                Deploy New Scanner
+            </button>
+        </div>
+        <!-- Main Nav Links -->
+        <div class="flex-1 overflow-y-auto px-xs">
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="../../CyberMind_APP.html">
+                <span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+                <span>Intelligence Chat</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="../Assets/Assets.html">
+                <span class="material-symbols-outlined text-[20px]">account_tree</span>
+                <span>Security Assets</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="../Health_System/System_Health.html">
+                <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+                <span>System Health</span>
+            </a>
+            <!-- ACTIVE TAB -->
+            <a class="flex items-center gap-sm text-secondary font-semibold border-l-2 border-secondary bg-secondary/10 px-md py-xs hover:bg-surface-variant/50 transition-all duration-150"
+                href="Map.html">
+                <span class="material-symbols-outlined text-[20px]"
+                    style="font-variation-settings: 'FILL' 1;">public</span>
+                <span>Threat Maps</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="../Incidents_history/Incidents_history.html">
+                <span class="material-symbols-outlined text-[20px]">history</span>
+                <span>Incident History</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="../Documentations/Documentation.html">
+                <span class="material-symbols-outlined text-[20px]">description</span>
+                <span>Documentation</span>
+            </a>
+        </div>
+        <!-- Footer Nav Links -->
+        <div class="mt-auto px-xs pb-lg pt-sm border-t border-outline-variant">
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">terminal</span>
+                <span>Security Logs</span>
+            </a>
+            <a class="flex items-center gap-sm text-on-surface-variant hover:text-on-surface px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 rounded"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">api</span>
+                <span>API Settings</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col relative w-full md:ml-[280px] h-full overflow-hidden">
+        <!-- TopAppBar -->
+        <header
+            class="hidden md:flex sticky top-0 w-full justify-between items-center px-lg h-16 z-30 bg-surface/70 backdrop-blur-xl border-b-0 border-outline-variant">
+            <div class="flex items-center gap-md">
+                <a href="../../CyberMind_APP.html" class="font-headline-md text-headline-md font-bold tracking-tighter text-primary hover:opacity-85">Aegis Cyber
+                    Intelligence</a>
+                <span
+                    class="px-xs py-[2px] bg-error-container text-error font-label-caps text-[10px] rounded border border-error/50 ml-sm glow-critical">DEFCON
+                    3</span>
+            </div>
+            <div class="flex items-center gap-lg">
+                <!-- Search Bar -->
+                <div class="relative group">
+                    <span
+                        class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors text-[18px]">search</span>
+                    <input
+                        class="bg-[#0A0F1C] border border-slate-700 text-on-surface text-sm rounded-full pl-xl pr-md py-[6px] w-[250px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all font-data-mono"
+                        placeholder="Search global IPs, domains..." type="text" />
+                </div>
+                <!-- Trailing Icons -->
+                <div class="flex items-center gap-md">
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95 relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:scale-95">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Threat Map Canvas & Overlays -->
+        <div class="relative flex-1 w-full h-full bg-[#050a14] overflow-hidden">
+            <!-- The Map Background -->
+            <div class="absolute inset-0 opacity-80"
+                data-alt="A highly detailed, futuristic dark-mode digital map of the world. The map is rendered in monochromatic deep navy and slate tones. The continents are composed of tiny, precision-engineered geometric dots or a fine hex grid. The style is strictly 'command center tech', evoking a sophisticated cybersecurity intelligence interface. No bright colors on the base map, only subtle variations of dark blue and black."
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3lF3JEyhjM274jgi-KMX0TwR98RM0XdMchIZishFq91jKYfcYaBoB0MtzZFp4K8B0apxp1tpB2LCzgDbDfi6lf9wIrHDPt1M0AXdRMeefq8F9TTjKyz-l0GDWo8qkXkKDfakBcB1hWfV3zgUJpAmmp85vhOsE3Jsy3Gsv1GWiBzoY619pKW9HG5yHuIDxgEnKjiwg9UgrUqiB4yx7lIXWFkdesFDcQwKKTvhrUvN-1jWhWjGZhgvi1-72qeiApEuec1NcTQL58Go'); background-size: cover; background-position: center;">
+            </div>
+            <!-- Map Grid Overlay for Tech Vibe -->
+            <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDMpIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMCA0MGw0MC00ME0wIDBsNDAgNDAiLz48L2c+PC9zdmc+')] opacity-50 pointer-events-none">
+            </div>
+            <!-- Glowing Nodes (Mock Data Points) -->
+            <!-- Critical Attack (Red) -->
+            <div class="absolute top-[30%] left-[20%] flex flex-col items-center">
+                <div class="w-3 h-3 rounded-full pulse-marker-critical"></div>
+                <div
+                    class="mt-1 px-1 bg-surface/80 border border-tertiary/50 text-tertiary font-data-mono text-[9px] rounded backdrop-blur">
+                    DDoS: NYC</div>
+            </div>
+            <!-- Warning Attack (Amber) -->
+            <div class="absolute top-[45%] left-[55%] flex flex-col items-center">
+                <div class="w-2 h-2 rounded-full pulse-marker-warning"></div>
+                <div
+                    class="mt-1 px-1 bg-surface/80 border border-yellow-500/50 text-yellow-500 font-data-mono text-[9px] rounded backdrop-blur">
+                    Malware: FRA</div>
+            </div>
+            <!-- Active Scan (Primary/Blue) -->
+            <div class="absolute top-[60%] left-[75%] flex flex-col items-center">
+                <div class="w-2 h-2 rounded-full pulse-marker-primary"></div>
+                <div
+                    class="mt-1 px-1 bg-surface/80 border border-primary/50 text-primary font-data-mono text-[9px] rounded backdrop-blur">
+                    Scan: TKY</div>
+            </div>
+            <!-- Active Scan (Primary/Blue) -->
+            <div class="absolute top-[25%] left-[45%] flex flex-col items-center">
+                <div class="w-2 h-2 rounded-full pulse-marker-primary"></div>
+            </div>
+            <!-- Connection Lines (SVG Overlay) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none"
+                style="filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.5));">
+                <!-- Example attack vector line -->
+                <path class="animate-[dash_20s_linear_infinite]" d="M 20% 30% Q 40% 10% 55% 45%" fill="none"
+                    stroke="rgba(244, 63, 94, 0.4)" stroke-dasharray="4 4" stroke-width="1.5"></path>
+                <path d="M 75% 60% Q 65% 80% 55% 45%" fill="none" stroke="rgba(245, 158, 11, 0.4)"
+                    stroke-dasharray="2 4" stroke-width="1"></path>
+            </svg>
+            <!-- Overlay Panels Structure -->
+            <div class="absolute inset-0 pointer-events-none p-md md:p-lg flex flex-col justify-between">
+                <!-- Top Row Overlays (Filters / Legend) -->
+                <div class="flex justify-between items-start w-full">
+                    <!-- View Controls -->
+                    <div class="glass-panel p-xs rounded pointer-events-auto flex gap-xs">
+                        <button
+                            class="px-sm py-xs bg-primary/20 text-primary border border-primary/50 rounded font-label-caps text-label-caps">Global</button>
+                        <button
+                            class="px-sm py-xs text-on-surface-variant hover:text-on-surface rounded font-label-caps text-label-caps transition-colors">Regional</button>
+                        <button
+                            class="px-sm py-xs text-on-surface-variant hover:text-on-surface rounded font-label-caps text-label-caps transition-colors">Node
+                            Topology</button>
+                    </div>
+                </div>
+                <!-- Bottom Area: Stats Overlay & Right Sidebar -->
+                <div class="flex flex-col md:flex-row gap-lg w-full items-end h-[50%] md:h-[60%]">
+                    <!-- Bottom Panel: Global Attack Stats -->
+                    <div
+                        class="glass-panel rounded-lg p-md w-full md:w-2/3 pointer-events-auto flex flex-col justify-end mt-auto">
+                        <div class="flex items-center justify-between mb-sm border-b border-outline-variant pb-xs">
+                            <h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[18px] text-primary">monitoring</span>
+                                Global Attack Stats
+                            </h3>
+                            <span class="font-data-mono text-data-mono text-on-surface-variant text-[10px]">Updated:
+                                LIVE</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+                            <!-- Stat 1 -->
+                            <div>
+                                <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Blocked (24h)
+                                </p>
+                                <p class="font-headline-md text-headline-md text-secondary">2.4M</p>
+                                <p
+                                    class="font-data-mono text-data-mono text-secondary text-[10px] flex items-center mt-1">
+                                    <span class="material-symbols-outlined text-[12px]">arrow_upward</span> +12%
+                                </p>
+                            </div>
+                            <!-- Stat 2 -->
+                            <div>
+                                <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Avg Response</p>
+                                <p class="font-headline-md text-headline-md text-primary">14ms</p>
+                                <p
+                                    class="font-data-mono text-data-mono text-secondary text-[10px] flex items-center mt-1">
+                                    <span class="material-symbols-outlined text-[12px]">arrow_downward</span> -2ms
+                                </p>
+                            </div>
+                            <!-- Stat 3 -->
+                            <div class="col-span-2">
+                                <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Top Target
+                                    Industries</p>
+                                <div class="flex gap-2 mt-2">
+                                    <span
+                                        class="px-2 py-1 bg-surface-bright border border-outline-variant text-[10px] font-data-mono rounded flex items-center gap-1"><span
+                                            class="w-1.5 h-1.5 bg-tertiary rounded-sm"></span> Finance</span>
+                                    <span
+                                        class="px-2 py-1 bg-surface-bright border border-outline-variant text-[10px] font-data-mono rounded flex items-center gap-1"><span
+                                            class="w-1.5 h-1.5 bg-yellow-500 rounded-sm"></span> Healthcare</span>
+                                    <span
+                                        class="px-2 py-1 bg-surface-bright border border-outline-variant text-[10px] font-data-mono rounded flex items-center gap-1"><span
+                                            class="w-1.5 h-1.5 bg-primary rounded-sm"></span> Energy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Sidebar: Live Threat Feed -->
+                    <div
+                        class="glass-panel glass-panel-active rounded-lg w-full md:w-1/3 h-full pointer-events-auto flex flex-col">
+                        <div class="p-md border-b border-outline-variant flex items-center justify-between">
+                            <h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[18px]">radar</span>
+                                Live Threat Feed
+                            </h3>
+                            <div class="flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                                <span class="font-data-mono text-[10px] text-secondary">REC</span>
+                            </div>
+                        </div>
+                        <!-- Log List -->
+                        <div class="flex-1 p-sm scrolling-log flex flex-col gap-xs font-data-mono text-[11px]">
+                            <!-- Log Item: Critical -->
+                            <div
+                                class="p-xs bg-tertiary/10 border-l-2 border-tertiary rounded-r hover:bg-tertiary/20 transition-colors cursor-default">
+                                <div class="flex justify-between text-on-surface-variant mb-1">
+                                    <span>[14:02:45 UTC]</span>
+                                    <span class="text-tertiary font-bold">CRITICAL</span>
+                                </div>
+                                <div class="text-on-surface">DDoS SYN Flood detected</div>
+                                <div class="flex justify-between mt-1 opacity-70">
+                                    <span>ORG: UNKNOWN (RU)</span>
+                                    <span>DST: AEGIS-NODE-04</span>
+                                </div>
+                            </div>
+                            <!-- Log Item: High -->
+                            <div
+                                class="p-xs bg-yellow-500/10 border-l-2 border-yellow-500 rounded-r hover:bg-yellow-500/20 transition-colors cursor-default">
+                                <div class="flex justify-between text-on-surface-variant mb-1">
+                                    <span>[14:02:41 UTC]</span>
+                                    <span class="text-yellow-500 font-bold">HIGH</span>
+                                </div>
+                                <div class="text-on-surface">Brute Force Auth Attempt</div>
+                                <div class="flex justify-between mt-1 opacity-70">
+                                    <span>ORG: 192.168.x.x (CN)</span>
+                                    <span>DST: AUTH-GATEWAY</span>
+                                </div>
+                            </div>
+                            <!-- Log Item: Medium -->
+                            <div
+                                class="p-xs bg-primary/10 border-l-2 border-primary rounded-r hover:bg-primary/20 transition-colors cursor-default">
+                                <div class="flex justify-between text-on-surface-variant mb-1">
+                                    <span>[14:02:30 UTC]</span>
+                                    <span class="text-primary font-bold">MEDIUM</span>
+                                </div>
+                                <div class="text-on-surface">Suspicious Port Scan</div>
+                                <div class="flex justify-between mt-1 opacity-70">
+                                    <span>ORG: 10.0.x.x (US)</span>
+                                    <span>DST: DMZ-CLUSTER-B</span>
+                                </div>
+                            </div>
+                            <!-- Log Item: Medium -->
+                            <div
+                                class="p-xs bg-primary/10 border-l-2 border-primary rounded-r hover:bg-primary/20 transition-colors cursor-default">
+                                <div class="flex justify-between text-on-surface-variant mb-1">
+                                    <span>[14:02:15 UTC]</span>
+                                    <span class="text-primary font-bold">MEDIUM</span>
+                                </div>
+                                <div class="text-on-surface">Malware Signature Match</div>
+                                <div class="flex justify-between mt-1 opacity-70">
+                                    <span>ORG: 172.16.x.x (BR)</span>
+                                    <span>DST: MAIL-SERVER-01</span>
+                                </div>
+                            </div>
+                            <!-- Log Item: Medium -->
+                            <div
+                                class="p-xs bg-primary/10 border-l-2 border-primary rounded-r hover:bg-primary/20 transition-colors cursor-default">
+                                <div class="flex justify-between text-on-surface-variant mb-1">
+                                    <span>[14:01:50 UTC]</span>
+                                    <span class="text-primary font-bold">MEDIUM</span>
+                                </div>
+                                <div class="text-on-surface">Unusual Data Exfiltration Spk</div>
+                                <div class="flex justify-between mt-1 opacity-70">
+                                    <span>ORG: INTERNAL-NET</span>
+                                    <span>DST: EXTERNAL-IP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Mobile Menu Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sideNav = document.getElementById('side-nav');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                sideNav.classList.remove('hidden');
+                sideNav.classList.add('flex', 'z-50', 'bg-surface/95', 'backdrop-blur-xl', 'w-full', 'fixed');
+            } else {
+                sideNav.classList.add('hidden');
+                sideNav.classList.remove('flex', 'z-50', 'bg-surface/95', 'backdrop-blur-xl', 'w-full', 'fixed');
+            }
+        });
+    </script>
+</body>
+
+</html>

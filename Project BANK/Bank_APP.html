@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NéoBanque - Tableau de bord Futuriste</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Geist:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-secondary-fixed": "#23005b",
+                        "inverse-on-surface": "#2e3037",
+                        "surface-container-high": "#272a31",
+                        "tertiary-fixed-dim": "#b6c4ff",
+                        "on-surface": "#e1e2eb",
+                        "surface-dim": "#10131a",
+                        "on-error": "#690005",
+                        "on-primary-container": "#006970",
+                        "tertiary-container": "#d0d8ff",
+                        "secondary": "#d1bcff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#3c0090",
+                        "primary-fixed-dim": "#00dbe9",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "secondary-fixed": "#e9ddff",
+                        "on-primary-fixed": "#002022",
+                        "tertiary-fixed": "#dce1ff",
+                        "secondary-container": "#7000ff",
+                        "on-primary": "#00363a",
+                        "on-tertiary": "#00277f",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006970",
+                        "primary": "#dbfcff",
+                        "background": "#10131a",
+                        "surface-container": "#1d2026",
+                        "surface-container-highest": "#32353c",
+                        "outline-variant": "#3b494b",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-tint": "#00dbe9",
+                        "on-tertiary-fixed": "#001550",
+                        "surface-bright": "#363940",
+                        "on-surface-variant": "#b9cacb",
+                        "surface": "#10131a",
+                        "outline": "#849495",
+                        "inverse-surface": "#e1e2eb",
+                        "on-tertiary-fixed-variant": "#003ab2",
+                        "tertiary": "#f6f5ff",
+                        "on-tertiary-container": "#004fe8",
+                        "primary-container": "#00f0ff",
+                        "on-secondary-container": "#ddcdff",
+                        "on-background": "#e1e2eb",
+                        "surface-container-low": "#191c22",
+                        "primary-fixed": "#7df4ff",
+                        "surface-variant": "#32353c",
+                        "on-secondary-fixed-variant": "#5700c9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(29, 32, 38, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(132, 148, 149, 0.2);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(0, 219, 233, 0.4);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        @keyframes pulse-soft {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <div class="relative min-h-screen flex flex-col overflow-x-hidden">
+        <!-- Ambient Background Shader -->
+        <webgl-shader class="fixed inset-0 pointer-events-none opacity-30"
+            src="{{DATA:ANIMATION:ANIMATION_1}}"></webgl-shader>
+        <!-- Main Navigation (Shared Component Integration Logic) -->
+        <div class="flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-outline-variant px-10 py-3 bg-surface/80 backdrop-blur-md sticky top-0 z-50">
+                <a href="Bank_APP.html" class="flex items-center gap-4 text-white hover:opacity-90 transition-opacity">
+                    <div class="size-6 text-primary-fixed-dim">
+                        <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                                fill="currentColor" fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-white text-xl font-bold leading-tight tracking-tight">NéoBanque</h2>
+                </a>
+                <div class="flex flex-1 justify-end gap-6 items-center">
+                    <div class="hidden md:flex gap-4">
+                        <a href="Bank_APP.html"
+                            class="px-3 py-1 text-primary-fixed-dim font-medium border-b-2 border-primary-fixed-dim">Dashboard</a>
+                        <a href="Services/Transactions.html"
+                            class="px-3 py-1 text-on-surface/70 hover:text-primary-fixed-dim transition-colors font-medium">Transactions</a>
+                        <a href="Services/Paiements.html"
+                            class="px-3 py-1 text-on-surface/70 hover:text-primary-fixed-dim transition-colors font-medium">Paiements
+                            &amp; Cartes</a>
+                        <a href="Services/Epargne.html"
+                            class="px-3 py-1 text-on-surface/70 hover:text-primary-fixed-dim transition-colors font-medium">Épargne</a>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex items-center justify-center rounded-xl h-10 w-10 bg-surface-container hover:bg-surface-container-high text-white transition-all">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+                        </button>
+                        <button
+                            class="flex items-center justify-center rounded-xl h-10 w-10 bg-surface-container hover:bg-surface-container-high text-white transition-all">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">account_circle</span>
+                        </button>
+                    </div>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-primary-fixed-dim/30"
+                        data-alt="A cinematic portrait of a professional modern banker with short hair, wearing sleek minimalist tech-wear. The background is a soft-focus laboratory of holographic data streams. Lighting is cool neon blue with high-contrast shadows, fitting a high-tech financial aesthetic."
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqw18IAtVxp8Gsbrg4ZUcsJfljT_YKf2hqJXz2VPvS5up_1gR_YQzxbiLCqd-DBFuE6g7uXv5yp-VZol12rXEHxpwWhwZ6wRpsHXMFc9fJsgYGq97GeWO3FCaGYBvBZBDFGQ04FqKHcSFUJwv33sYrOZqExdGgLQYsaE57T_LPpBDf7dvb-MHSAJ38kJAUFQpxUiTCYX2E7LqRjpaV950ii8tyUbau6Lq6fS7ypy-nYbCcAedVEIbc')">
+                    </div>
+                </div>
+            </header>
+            <main class="flex-1 px-4 md:px-10 py-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Hero Section: Total Balance & Chart -->
+                <section class="lg:col-span-8 flex flex-col gap-6">
+                    <div class="glass-card rounded-xl p-8 relative overflow-hidden group">
+                        <div
+                            class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                            <div>
+                                <p class="text-on-surface-variant font-label-md uppercase tracking-widest">Solde Total
+                                    Quantique</p>
+                                <h1 class="text-white text-display-lg-mobile md:text-display-lg font-bold mt-2">
+                                    128.450,00 €</h1>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="text-primary-fixed-dim font-bold flex items-center">
+                                        <span class="material-symbols-outlined">trending_up</span>
+                                        +12.4%
+                                    </span>
+                                    <span class="text-on-surface-variant text-sm">ce mois-ci</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2 w-full md:w-auto">
+                                <button
+                                    class="flex items-center justify-center gap-2 bg-primary-fixed-dim text-on-primary-fixed px-6 py-3 rounded-xl font-bold hover:brightness-110 transition-all neon-glow">
+                                    <span class="material-symbols-outlined">add</span>
+                                    Dépôt Rapide
+                                </button>
+                                <p class="text-[10px] text-center text-on-surface-variant italic">ID Compte: 0X-FUTUR-99
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Dynamic Growth Chart Placeholder -->
+                        <div class="mt-8 h-48 w-full relative">
+                            <animated-svg class="w-full h-full opacity-80"
+                                src="{{DATA:ANIMATION:ANIMATION_2}}"></animated-svg>
+                        </div>
+                    </div>
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <a href="Services/Transactions.html"
+                            class="glass-card hover:bg-primary-fixed-dim/10 transition-all rounded-xl p-4 flex flex-col items-center justify-center gap-2 group">
+                            <div
+                                class="size-12 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary-fixed-dim">send</span>
+                            </div>
+                            <span class="text-sm font-medium">Transfert</span>
+                        </a>
+                        <a href="Services/Transactions.html"
+                            class="glass-card hover:bg-primary-fixed-dim/10 transition-all rounded-xl p-4 flex flex-col items-center justify-center gap-2 group">
+                            <div
+                                class="size-12 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary-fixed-dim">receipt_long</span>
+                            </div>
+                            <span class="text-sm font-medium">Factures</span>
+                        </a>
+                        <a href="Services/Paiements.html"
+                            class="glass-card hover:bg-primary-fixed-dim/10 transition-all rounded-xl p-4 flex flex-col items-center justify-center gap-2 group">
+                            <div
+                                class="size-12 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary-fixed-dim">credit_card</span>
+                            </div>
+                            <span class="text-sm font-medium">Cartes</span>
+                        </a>
+                        <a href="Services/Epargne.html"
+                            class="glass-card hover:bg-primary-fixed-dim/10 transition-all rounded-xl p-4 flex flex-col items-center justify-center gap-2 group">
+                            <div
+                                class="size-12 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-primary-fixed-dim">savings</span>
+                            </div>
+                            <span class="text-sm font-medium">Épargne</span>
+                        </a>
+                    </div>
+                    <!-- Recent Activity Feed -->
+                    <div class="glass-card rounded-xl p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold">Activités Récentes</h3>
+                            <a href="Services/Transactions.html"
+                                class="text-primary-fixed-dim text-sm font-medium hover:underline flex items-center gap-1">Voir
+                                tout <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <div
+                                class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="size-10 rounded-lg bg-[#004f54] flex items-center justify-center text-primary-fixed-dim">
+                                        <span class="material-symbols-outlined">shopping_cart</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Neuralink Subscription</p>
+                                        <p class="text-xs text-on-surface-variant">Il y a 2 heures • Marketplace</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-error">- 49,99 €</p>
+                                    <span
+                                        class="inline-block size-2 rounded-full bg-error neon-glow animate-pulse-soft"></span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="size-10 rounded-lg bg-[#23005b] flex items-center justify-center text-secondary">
+                                        <span class="material-symbols-outlined">payments</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Salaire Mars 2024</p>
+                                        <p class="text-xs text-on-surface-variant">Hier • CyberCorp Inc.</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-[#0bda50]">+ 5.200,00 €</p>
+                                    <span class="inline-block size-2 rounded-full bg-[#0bda50] neon-glow"></span>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="size-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+                                        <span class="material-symbols-outlined">electric_bolt</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Facture Énergie Fusion</p>
+                                        <p class="text-xs text-on-surface-variant">Le 12 Mars • EDF Futur</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-error">- 142,50 €</p>
+                                    <span class="inline-block size-2 rounded-full bg-error/40"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Sidebar Content -->
+                <aside class="lg:col-span-4 flex flex-col gap-6">
+                    <!-- Cards Widget -->
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-primary-fixed-dim">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold">Mes Cartes Actives</h3>
+                            <a href="Services/Paiements.html"
+                                class="text-primary-fixed-dim text-xs font-medium hover:underline flex items-center gap-0.5">Gérer
+                                <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                        </div>
+                        <a href="Services/Paiements.html"
+                            class="block aspect-[1.586/1] w-full rounded-xl bg-gradient-to-br from-primary-fixed-dim/20 to-secondary-container/20 border border-white/10 p-6 flex flex-col justify-between relative overflow-hidden group cursor-pointer">
+                            <div
+                                class="absolute -right-10 -top-10 size-40 bg-primary-fixed-dim/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700">
+                            </div>
+                            <div class="flex justify-between items-start relative z-10">
+                                <span class="material-symbols-outlined text-3xl">contactless</span>
+                                <span class="text-xs font-mono uppercase tracking-widest opacity-60 italic">Elite
+                                    Titanium</span>
+                            </div>
+                            <div class="relative z-10">
+                                <p class="text-lg md:text-xl font-mono tracking-[0.2em] mb-2">**** **** **** 8821</p>
+                                <div class="flex justify-between items-end">
+                                    <div>
+                                        <p class="text-[10px] uppercase opacity-50 mb-1">Titulaire</p>
+                                        <p class="text-sm font-bold">ALEX VANCE</p>
+                                    </div>
+                                    <div class="flex gap-1">
+                                        <div class="size-8 rounded-full bg-red-500/80 mix-blend-screen"></div>
+                                        <div class="size-8 rounded-full bg-yellow-500/80 -ml-4 mix-blend-screen"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Savings Goals -->
+                    <div class="glass-card rounded-xl p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-bold">Objectifs d'Épargne</h3>
+                            <a href="Services/Epargne.html"
+                                class="text-primary-fixed-dim text-xs font-medium hover:underline flex items-center gap-0.5">Détails
+                                <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                        </div>
+                        <div class="grid grid-cols-1 gap-6">
+                            <!-- Goal 1 -->
+                            <div class="flex items-center gap-4">
+                                <div class="relative flex items-center justify-center">
+                                    <svg class="size-16" viewbox="0 0 100 100">
+                                        <circle class="text-surface-container" cx="50" cy="50" fill="transparent" r="40"
+                                            stroke="currentColor" stroke-width="8"></circle>
+                                        <circle class="text-primary-fixed-dim progress-ring-circle" cx="50" cy="50"
+                                            fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2"
+                                            stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+                                    </svg>
+                                    <span class="absolute text-[10px] font-bold">75%</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Voyage Mars 2077</p>
+                                    <p class="text-xs text-on-surface-variant">7 500 € / 10 000 €</p>
+                                    <div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+                                        <div class="bg-primary-fixed-dim h-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Goal 2 -->
+                            <div class="flex items-center gap-4">
+                                <div class="relative flex items-center justify-center">
+                                    <svg class="size-16" viewbox="0 0 100 100">
+                                        <circle class="text-surface-container" cx="50" cy="50" fill="transparent" r="40"
+                                            stroke="currentColor" stroke-width="8"></circle>
+                                        <circle class="text-secondary progress-ring-circle" cx="50" cy="50"
+                                            fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2"
+                                            stroke-dashoffset="175.8" stroke-linecap="round" stroke-width="8"></circle>
+                                    </svg>
+                                    <span class="absolute text-[10px] font-bold">30%</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-sm">Hologramme Pro</p>
+                                    <p class="text-xs text-on-surface-variant">1 200 € / 4 000 €</p>
+                                    <div class="w-full bg-surface-container h-1 rounded-full mt-2 overflow-hidden">
+                                        <div class="bg-secondary h-full" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="Services/Epargne.html"
+                            class="block text-center w-full mt-6 border border-outline-variant py-2 rounded-xl text-sm font-medium hover:bg-surface-container transition-colors">Gérer
+                            l'épargne</a>
+                    </div>
+                    <!-- Marketplace Promo -->
+                    <div class="relative rounded-xl overflow-hidden aspect-video group cursor-pointer">
+                        <div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-all"></div>
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-1000"
+                            data-alt="A wide angle landscape of a futuristic neon city at night with flying vehicles and giant holographic billboards. The city is dense with sleek skyscrapers and layers of glowing streets. The color palette is dominated by deep blues and vibrant cyans, with soft orange highlights reflecting off metal surfaces."
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMzJBrDo0lNfaLADOLjNejwxJNp0yORbvWGx073p5w1_U490-8pMnlXnEkIxR1RqOK0NqbqJ6fcOidQ367t_QirLUa60vyjzP2HQ_uQRwB-UJuMrOmXxMrx-gjBiBkZ8ELu5QasqbmyE4ahH_JEJgHp1ZPbWdji4jI-ZmniBdnTbvpwjOOu0r9n_fE4D5ZCKDp0JidEsS0mS_tM1bSA4mVcNIi0dI00d4_BV19UScsGcDjdX7i-Dfo')">
+                        </div>
+                        <div class="absolute inset-0 z-20 flex flex-col justify-end p-4">
+                            <span
+                                class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-1 rounded w-fit mb-2 uppercase">Offre
+                                Exclusive</span>
+                            <h4 class="text-white font-bold leading-tight">Investissez dans l'Immobilier Lunaire</h4>
+                            <p class="text-white/70 text-xs mt-1">À partir de 0.5 BTC</p>
+                        </div>
+                    </div>
+                </aside>
+            </main>
+            <!-- Bottom Navigation for Mobile -->
+            <nav
+                class="md:hidden sticky bottom-0 z-50 bg-surface/90 backdrop-blur-xl border-t border-outline-variant flex justify-around items-center py-3">
+                <a href="Bank_APP.html" class="flex flex-col items-center gap-1 text-primary-fixed-dim">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+                    <span class="text-[10px]">Accueil</span>
+                </a>
+                <a href="Services/Transactions.html"
+                    class="flex flex-col items-center gap-1 text-on-surface/60 hover:text-primary-fixed-dim transition-colors">
+                    <span class="material-symbols-outlined">swap_horiz</span>
+                    <span class="text-[10px]">Flux</span>
+                </a>
+                <a href="Services/Paiements.html"
+                    class="flex flex-col items-center gap-1 text-on-surface/60 hover:text-primary-fixed-dim transition-colors">
+                    <span class="material-symbols-outlined">credit_card</span>
+                    <span class="text-[10px]">Cartes</span>
+                </a>
+                <a href="Services/Epargne.html"
+                    class="flex flex-col items-center gap-1 text-on-surface/60 hover:text-primary-fixed-dim transition-colors">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                    <span class="text-[10px]">Épargne</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+    <!-- Micro-interactions Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hover effect for activity items
+            const activityItems = document.querySelectorAll('.hover\\:bg-surface-container-low');
+            activityItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    item.style.transform = 'translateX(4px)';
+                });
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'translateX(0)';
+                });
+                item.style.transition = 'transform 0.2s ease-out, background-color 0.2s ease';
+            });
+
+            // Random growth simulation on progress rings
+            const rings = document.querySelectorAll('.progress-ring-circle');
+            rings.forEach(ring => {
+                const radius = ring.r.baseVal.value;
+                const circumference = 2 * Math.PI * radius;
+                ring.style.strokeDasharray = `${circumference} ${circumference}`;
+            });
+        });
+    </script>
+</body>
+
+</html>

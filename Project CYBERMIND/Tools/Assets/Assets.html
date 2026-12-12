@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aegis Cyber Intelligence - Security Assets</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "background": "#0b1326",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-lowest": "#060e20",
+                        "secondary": "#4edea3",
+                        "on-tertiary-fixed": "#40000d",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-container": "#8c0028",
+                        "tertiary": "#ffbcbf",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline": "#87929a",
+                        "on-tertiary": "#67001b",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#dae2fd",
+                        "on-primary": "#00354a",
+                        "surface-bright": "#31394d",
+                        "primary-fixed": "#c4e7ff",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#0b1326",
+                        "on-surface-variant": "#bdc8d1",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-highest": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "on-background": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "on-primary-fixed": "#001e2c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#00a572",
+                        "on-primary-container": "#004965",
+                        "on-secondary-container": "#00311f",
+                        "primary": "#8ed5ff",
+                        "on-secondary": "#003824",
+                        "inverse-primary": "#00668a",
+                        "tertiary-fixed": "#ffdadb",
+                        "tertiary-container": "#ff929a",
+                        "surface-tint": "#7bd0ff",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#004c69",
+                        "surface-container-low": "#131b2e",
+                        "primary-container": "#38bdf8",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "outline-variant": "#3e484f",
+                        "surface-container-high": "#222a3d",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": [
+                            "Inter"
+                        ],
+                        "body-lg": [
+                            "Inter"
+                        ],
+                        "headline-sm": [
+                            "Geist"
+                        ],
+                        "label-caps": [
+                            "JetBrains Mono"
+                        ],
+                        "headline-md": [
+                            "Geist"
+                        ],
+                        "headline-lg": [
+                            "Geist"
+                        ],
+                        "data-mono": [
+                            "JetBrains Mono"
+                        ],
+                        "headline-lg-mobile": [
+                            "Geist"
+                        ]
+                    },
+                    "fontSize": {
+                        "body-md": [
+                            "14px",
+                            {
+                                "lineHeight": "1.5",
+                                "letterSpacing": "0",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "body-lg": [
+                            "16px",
+                            {
+                                "lineHeight": "1.6",
+                                "letterSpacing": "0",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "headline-sm": [
+                            "20px",
+                            {
+                                "lineHeight": "1.4",
+                                "letterSpacing": "0",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "label-caps": [
+                            "12px",
+                            {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.08em",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "headline-md": [
+                            "24px",
+                            {
+                                "lineHeight": "1.3",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "headline-lg": [
+                            "32px",
+                            {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "data-mono": [
+                            "13px",
+                            {
+                                "lineHeight": "1.4",
+                                "letterSpacing": "0",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "headline-lg-mobile": [
+                            "24px",
+                            {
+                                "lineHeight": "1.2",
+                                "fontWeight": "600"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .cyber-panel {
+            background-color: rgba(11, 19, 38, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+        }
+
+        .cyber-border-active {
+            border: 1px solid #334155;
+            box-shadow: inset 0 0 0 1px rgba(142, 213, 255, 0.2);
+        }
+
+        .glow-critical {
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.3);
+        }
+
+        .glow-primary {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(142, 213, 255, 0.5);
+        }
+
+        .data-grid-lines {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md h-screen overflow-hidden flex">
+    <!-- SideNavBar -->
+    <nav
+        class="bg-surface-container dark:bg-surface-container docked fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant flex flex-col gap-xs pt-xl h-full z-50">
+        <!-- Header -->
+        <div class="px-md pb-lg border-b border-outline-variant mb-sm">
+            <a href="../../CyberMind_APP.html" class="flex items-center gap-sm mb-md hover:opacity-85">
+                <div class="w-10 h-10 rounded-full overflow-hidden border border-primary/30">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A futuristic, glowing holographic profile avatar representing an AI system operator. Deep navy background with cyan and white luminescent details. Technical, high-fidelity digital art style."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL0MT45uMj-dELxMunyo0NuOtCQgEyEhwGAxJ0_kj6olv1v9X-nIQChIzE7199gpl6w6X76hSz8FZOAEIWTrwMFiwbN0yoeqekLI-2SGr-ojf03Pi4gXsHXghrvuIhKYOvmTKhvqCAKkHN7FuxwXSFwQpcCn2B4tR6Pe2vnqTmWC0bzGkvCU8DcmRRbW1JV_C-Kov0UukzTuJNvl3FgRKq5YTroCdcsY8YDCHaio6_vZzH0xBxFes8wV7Gjo4V2BedT35hw8vuAPw" />
+                </div>
+                <div>
+                    <h1 class="font-headline-sm text-headline-sm text-on-surface">Aegis AI Core</h1>
+                    <p class="font-body-md text-body-md text-on-surface-variant opacity-80 text-xs">Protocol Level 4
+                        Active</p>
+                </div>
+            </a>
+            <button
+                class="w-full bg-primary text-on-primary py-xs px-sm rounded hover:bg-primary-fixed transition-colors font-label-caps tracking-widest text-label-caps flex items-center justify-center gap-xs btn-primary">
+                <span class="material-symbols-outlined" style="font-size: 16px;">radar</span>
+                Deploy New Scanner
+            </button>
+        </div>
+        <!-- Main Navigation -->
+        <div class="flex-1 overflow-y-auto py-sm">
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="../../CyberMind_APP.html">
+                <span class="material-symbols-outlined">chat_bubble</span>
+                <span class="font-body-md text-body-md">Intelligence Chat</span>
+            </a>
+            <a class="flex items-center gap-sm text-secondary font-semibold border-l-2 border-secondary bg-secondary/10 px-md py-xs hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="Assets.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+                <span class="font-body-md text-body-md">Security Assets</span>
+            </a>
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="../Health_System/System_Health.html">
+                <span class="material-symbols-outlined">health_and_safety</span>
+                <span class="font-body-md text-body-md">System Health</span>
+            </a>
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="../Threats_Map/Map.html">
+                <span class="material-symbols-outlined">public</span>
+                <span class="font-body-md text-body-md">Threat Maps</span>
+            </a>
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="../Incidents_history/Incidents_history.html">
+                <span class="material-symbols-outlined">history</span>
+                <span class="font-body-md text-body-md">Incident History</span>
+            </a>
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="../Documentations/Documentation.html">
+                <span class="material-symbols-outlined">description</span>
+                <span class="font-body-md text-body-md">Documentation</span>
+            </a>
+        </div>
+        <!-- Footer Navigation -->
+        <div class="mt-auto border-t border-outline-variant pt-sm pb-md">
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined">terminal</span>
+                <span class="font-body-md text-body-md">Security Logs</span>
+            </a>
+            <a class="flex items-center gap-sm px-md py-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-150 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined">api</span>
+                <span class="font-body-md text-body-md">API Settings</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <main class="ml-[280px] flex-1 h-full overflow-y-auto p-lg relative data-grid-lines">
+        <!-- Top App Bar equivalent header for main content area -->
+        <header class="flex justify-between items-center mb-lg pb-md border-b border-outline-variant">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-primary tracking-tighter">Security Assets Inventory
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Global infrastructure mapping and
+                    vulnerability tracking.</p>
+            </div>
+            <div class="flex gap-sm">
+                <button
+                    class="p-xs text-on-surface-variant hover:text-primary transition-colors border border-outline-variant rounded bg-surface/50">
+                    <span class="material-symbols-outlined">download</span>
+                </button>
+                <button
+                    class="p-xs text-on-surface-variant hover:text-primary transition-colors border border-outline-variant rounded bg-surface/50">
+                    <span class="material-symbols-outlined">filter_list</span>
+                </button>
+            </div>
+        </header>
+        <!-- Main Layout Grid -->
+        <div class="grid grid-cols-12 gap-lg">
+            <!-- Center Canvas: Asset List -->
+            <div class="col-span-8 flex flex-col gap-lg">
+                <!-- Search & Filter Bar -->
+                <div class="cyber-panel rounded-lg p-sm flex items-center gap-md">
+                    <div class="flex-1 relative">
+                        <span
+                            class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                        <input
+                            class="w-full bg-[#0A0F1C] border border-outline-variant rounded-md py-xs pl-[40px] pr-sm text-data-mono font-data-mono focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[0_0_10px_rgba(56,189,248,0.2)] text-on-surface placeholder:text-on-surface-variant/50"
+                            placeholder="Search IP, hostname, or ID..." type="text" />
+                    </div>
+                    <div class="flex gap-xs">
+                        <span
+                            class="px-sm py-1 border border-outline-variant rounded text-xs font-label-caps bg-surface-variant/30 text-on-surface cursor-pointer hover:border-primary transition-colors">SERVER</span>
+                        <span
+                            class="px-sm py-1 border border-outline-variant rounded text-xs font-label-caps bg-surface-variant/30 text-on-surface cursor-pointer hover:border-primary transition-colors">ENDPOINT</span>
+                        <span
+                            class="px-sm py-1 border border-outline-variant rounded text-xs font-label-caps bg-surface-variant/30 text-on-surface cursor-pointer hover:border-primary transition-colors">CLOUD</span>
+                    </div>
+                </div>
+                <!-- Asset Table/List -->
+                <div class="cyber-panel rounded-lg flex flex-col">
+                    <div
+                        class="grid grid-cols-12 gap-sm px-md py-sm border-b border-outline-variant font-label-caps text-label-caps text-on-surface-variant">
+                        <div class="col-span-4">ASSET NAME / IP</div>
+                        <div class="col-span-2">STATUS</div>
+                        <div class="col-span-2">RISK SCORE</div>
+                        <div class="col-span-3">LAST SCAN</div>
+                        <div class="col-span-1 text-right">ACT</div>
+                    </div>
+                    <div class="flex flex-col">
+                        <!-- Row 1 -->
+                        <div
+                            class="grid grid-cols-12 gap-sm px-md py-sm border-b border-outline-variant items-center hover:bg-surface-variant/30 transition-colors">
+                            <div class="col-span-4 flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">dns</span>
+                                <div>
+                                    <div class="font-data-mono text-data-mono font-semibold">DB-CLUSTER-01</div>
+                                    <div class="text-xs text-on-surface-variant opacity-70">10.0.45.212</div>
+                                </div>
+                            </div>
+                            <div class="col-span-2 flex items-center gap-xs">
+                                <div class="w-2 h-2 bg-error rounded-sm glow-critical"></div>
+                                <span class="text-error text-xs font-semibold uppercase">Vulnerable</span>
+                            </div>
+                            <div class="col-span-2">
+                                <div class="font-data-mono text-data-mono text-error">87/100</div>
+                                <div class="w-full bg-surface-variant h-1 mt-1 rounded-full overflow-hidden">
+                                    <div class="bg-error h-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+                            <div
+                                class="col-span-3 font-data-mono text-data-mono text-on-surface-variant text-xs flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[14px]">schedule</span> 2 mins ago
+                            </div>
+                            <div class="col-span-1 text-right">
+                                <button class="text-on-surface-variant hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Rail: Analysis & Distribution -->
+            <div class="col-span-4 flex flex-col gap-lg">
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-2 gap-sm">
+                    <div class="cyber-panel rounded-lg p-md cyber-border-active">
+                        <div
+                            class="text-on-surface-variant font-label-caps text-label-caps mb-sm flex items-center gap-xs">
+                            <span class="material-symbols-outlined text-[16px]">devices</span> TOTAL ASSETS
+                        </div>
+                        <div class="font-headline-lg text-headline-lg text-primary">4,291</div>
+                        <div class="text-xs text-secondary mt-1 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[12px]">arrow_upward</span> +12 new today
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
